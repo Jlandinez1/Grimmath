@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b3076htkvxru1"
+path="res://.godot/imported/PUZZLE TIME FULL.mp3-034812a077889e6a153031df5a103886.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/PUZZLE TIME FULL.mp3"
+dest_files=["res://.godot/imported/PUZZLE TIME FULL.mp3-034812a077889e6a153031df5a103886.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

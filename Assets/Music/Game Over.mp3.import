@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bxcjn1lkxes25"
+path="res://.godot/imported/Game Over.mp3-d7ee8db47d832f6d63b3fff03ee86cf3.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/Game Over.mp3"
+dest_files=["res://.godot/imported/Game Over.mp3-d7ee8db47d832f6d63b3fff03ee86cf3.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

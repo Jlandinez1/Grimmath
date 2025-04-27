@@ -1,0 +1,15 @@
+[gd_scene load_steps=4 format=3 uid="uid://dd58a15t0ecqq"]
+
+[ext_resource type="Script" path="res://Assets/Scripts/movement.gd" id="1_q1u2h"]
+[ext_resource type="Texture2D" uid="uid://dp5dinmnkrncb" path="res://icon.svg" id="2_e6sva"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2a8kt"]
+
+[node name="CharacterBody2D" type="CharacterBody2D"]
+script = ExtResource("1_q1u2h")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_e6sva")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_2a8kt")

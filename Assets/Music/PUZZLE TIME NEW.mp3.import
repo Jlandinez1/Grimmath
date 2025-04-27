@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://mcxuwy3nuxxj"
+path="res://.godot/imported/PUZZLE TIME NEW.mp3-02c4d9da2d08b95d3bc68de5e1fc3b7d.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/PUZZLE TIME NEW.mp3"
+dest_files=["res://.godot/imported/PUZZLE TIME NEW.mp3-02c4d9da2d08b95d3bc68de5e1fc3b7d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

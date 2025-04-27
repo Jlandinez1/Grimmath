@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://b6r5q6hos7r4m"]
+
+[ext_resource type="PackedScene" uid="uid://dd58a15t0ecqq" path="res://Assets/Scenes/Player.tscn" id="1_gm788"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="CharacterBody2D" parent="." instance=ExtResource("1_gm788")]

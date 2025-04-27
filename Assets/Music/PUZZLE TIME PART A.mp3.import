@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://b3otutrfxdtsp"
+path="res://.godot/imported/PUZZLE TIME PART A.mp3-cdb70f88d7beab9955759e09fbc17c02.mp3str"
+
+[deps]
+
+source_file="res://Assets/Music/PUZZLE TIME PART A.mp3"
+dest_files=["res://.godot/imported/PUZZLE TIME PART A.mp3-cdb70f88d7beab9955759e09fbc17c02.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
