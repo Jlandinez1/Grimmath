@@ -1,29 +1,43 @@
 extends CharacterBody2D
 
-const max_speed = 400
-const accel = 1500
-const friction = 50
 
-var input = Vector2.ZERO
+const SPEED = 250.0
+const JUMP_VELOCITY = -360.0
 
-func _physics_process(delta):
-	player_movement(delta)
+@onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 
-func get_input():
-	input.x = int(Input.is_action_pressed("ui_right")) - int(Input.is_action_pressed("ui_left"))
-	input.y = int(Input.is_action_pressed("ui_down")) - int(Input.is_action_pressed("ui_up"))
-	return input.normalized()
 
-func player_movement(delta):
-	input = get_input()
+func _physics_process(delta: float) -> void:
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+
+	# Handle jump.
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+
+	#direccion = -1, 0, 1 = izq, nada, dere
+	var direction := Input.get_axis("move_left", "move_right")
 	
-	if input == Vector2.ZERO:
-		if velocity.length() > (friction * delta):
-			velocity -= velocity.normalized() * (friction * delta)
+	if direction > 0:
+		animated_sprite.flip_h = false
+	elif direction < 0:
+		animated_sprite.flip_h = true
+	
+	#Aplica animaciones
+	if is_on_floor():
+		if direction == 0:
+			animated_sprite.play("idle")
 		else:
-			velocity = Vector2.ZERO
+			animated_sprite.play("run")
 	else:
-		velocity += (input * accel * delta)
-		velocity = velocity.limit_length(max_speed)
+		animated_sprite.play("jump")
 	
+	#Aplica el movimiento
+	if direction:
+		velocity.x = direction * SPEED
+		
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		
 	move_and_slide()
