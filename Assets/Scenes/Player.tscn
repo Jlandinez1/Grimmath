@@ -1,7 +1,15 @@
-[gd_scene load_steps=31 format=3 uid="uid://dd58a15t0ecqq"]
+[gd_scene load_steps=33 format=3 uid="uid://dd58a15t0ecqq"]
 
 [ext_resource type="Script" path="res://Assets/Scripts/movement.gd" id="1_q1u2h"]
 [ext_resource type="Texture2D" uid="uid://ceymq8ncfnx8y" path="res://Assets/Sprites/pERSONAJE99.png" id="2_c0k77"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7tvd"]
+atlas = ExtResource("2_c0k77")
+region = Rect2(0, 0, 44, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_virop"]
+atlas = ExtResource("2_c0k77")
+region = Rect2(44, 0, 44, 92)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_svstv"]
 atlas = ExtResource("2_c0k77")
@@ -111,6 +119,17 @@ region = Rect2(1100, 0, 44, 92)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_k7tvd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_virop")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_svstv")
 }, {
 "duration": 1.0,
@@ -189,24 +208,22 @@ animations = [{
 "texture": SubResource("AtlasTexture_i7afy")
 }],
 "loop": true,
-"name": &"Walk",
-"speed": 5.0
-}, {
-"frames": [],
-"loop": true,
-"name": &"default",
-"speed": 5.0
+"name": &"walk",
+"speed": 26.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2a8kt"]
 size = Vector2(35, 68)
 
 [node name="CharacterBody2D" type="CharacterBody2D"]
+scale = Vector2(0.5, 0.5)
 script = ExtResource("1_q1u2h")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_lnuyu")
-animation = &"Walk"
+animation = &"walk"
+frame = 12
+frame_progress = 0.42167
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0.5, 2)
