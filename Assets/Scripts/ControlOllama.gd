@@ -53,3 +53,8 @@ func _on_request_completed(result: int, response_code: int, headers: PackedStrin
 			respuesta.text = "Error al leer la respuesta."
 	else:
 		respuesta.text = "Error HTTP %s" % response_code
+
+
+
+func _on_back_pressed() -> void:
+	get_tree().change_scene_to_file("res://Assets/Scenes/GameStarts.tscn")
