@@ -14,3 +14,11 @@ config/name="Grimmath"
 run/main_scene="res://Assets/Scenes/menu.tscn"
 config/features=PackedStringArray("4.3", "Forward Plus")
 config/icon="res://icon.svg"
+
+[network]
+
+limits/tcp/connect_timeout_seconds=1
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0

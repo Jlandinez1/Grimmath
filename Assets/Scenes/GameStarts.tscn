@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://b6r5q6hos7r4m"]
+[gd_scene load_steps=7 format=3 uid="uid://b6r5q6hos7r4m"]
 
 [ext_resource type="PackedScene" uid="uid://dd58a15t0ecqq" path="res://Assets/Scenes/Player.tscn" id="1_gm788"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="2_igilx"]
+[ext_resource type="PackedScene" uid="uid://broq6cqpap5kg" path="res://Assets/Scenes/robot.tscn" id="3_v1t3e"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a45ju"]
 texture = ExtResource("2_igilx")
@@ -162,6 +163,9 @@ texture = ExtResource("2_igilx")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_a45ju")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_omt7u"]
+size = Vector2(32.5, 78)
+
 [node name="Node2D" type="Node2D"]
 
 [node name="TileMap" type="TileMap" parent="."]
@@ -175,7 +179,17 @@ metadata/_edit_group_ = true
 
 [node name="Player" parent="." instance=ExtResource("1_gm788")]
 position = Vector2(-1, 93)
+collision_mask = 3
 
 [node name="Camera2D" type="Camera2D" parent="Player"]
 zoom = Vector2(3.455, 3.455)
 position_smoothing_enabled = true
+
+[node name="robot" parent="." instance=ExtResource("3_v1t3e")]
+position = Vector2(674, 123)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="robot"]
+position = Vector2(-1, -3)
+shape = SubResource("RectangleShape2D_omt7u")
+
+[connection signal="body_entered" from="robot" to="robot" method="_on_body_entered"]
