@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ceymq8ncfnx8y"
-path="res://.godot/imported/pERSONAJE99.png-f27dc321032be5c4d5ae25fc2d66163c.ctex"
+path="res://.godot/imported/pERSONAJE99.png-44721cd7cd01fae3f4e2747ecd466d43.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/pERSONAJE99.png"
-dest_files=["res://.godot/imported/pERSONAJE99.png-f27dc321032be5c4d5ae25fc2d66163c.ctex"]
+source_file="res://Assets/Sprites/Personaje/pERSONAJE99.png"
+dest_files=["res://.godot/imported/pERSONAJE99.png-44721cd7cd01fae3f4e2747ecd466d43.ctex"]
 
 [params]
 

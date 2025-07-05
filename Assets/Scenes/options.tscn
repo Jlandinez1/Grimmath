@@ -106,8 +106,8 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_487qq")
 theme_override_styles/normal = SubResource("StyleBoxFlat_301yv")
 text = "volver"
 
-[connection signal="pressed" from="VBoxContainer/volume" to="." method="_on_volume_pressed"]
 [connection signal="pressed" from="VBoxContainer/volume" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="VBoxContainer/volume" to="." method="_on_volume_pressed"]
 [connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_resolution_pressed"]
 [connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="VBoxContainer/back" to="." method="_on_back_pressed"]
