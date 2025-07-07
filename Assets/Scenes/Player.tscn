@@ -1,7 +1,8 @@
-[gd_scene load_steps=33 format=3 uid="uid://dd58a15t0ecqq"]
+[gd_scene load_steps=48 format=3 uid="uid://dd58a15t0ecqq"]
 
 [ext_resource type="Script" path="res://Assets/Scripts/movement.gd" id="1_q1u2h"]
 [ext_resource type="Texture2D" uid="uid://ceymq8ncfnx8y" path="res://Assets/Sprites/Personaje/pERSONAJE99.png" id="2_c0k77"]
+[ext_resource type="Texture2D" uid="uid://52tekjqyvrdc" path="res://Assets/Sprites/Personaje/Salto.png" id="3_q37qf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k7tvd"]
 atlas = ExtResource("2_c0k77")
@@ -10,6 +11,62 @@ region = Rect2(0, 0, 44, 92)
 [sub_resource type="AtlasTexture" id="AtlasTexture_virop"]
 atlas = ExtResource("2_c0k77")
 region = Rect2(44, 0, 44, 92)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7h1jd"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(0, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdi30"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(22, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1skiy"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(44, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3iq8"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(66, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crtdu"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(88, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4t5qh"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(110, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4nbtb"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(132, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rmudl"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(154, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oa1gy"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(176, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lbxcf"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(198, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qus46"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(220, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3l6f8"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(242, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x6jj6"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(264, 0, 22, 46)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_47x18"]
+atlas = ExtResource("3_q37qf")
+region = Rect2(286, 0, 22, 46)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_svstv"]
 atlas = ExtResource("2_c0k77")
@@ -130,6 +187,53 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_7h1jd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdi30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1skiy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3iq8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crtdu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4t5qh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4nbtb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rmudl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oa1gy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lbxcf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qus46")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3l6f8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x6jj6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_47x18")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 18.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_svstv")
 }, {
 "duration": 1.0,
@@ -222,9 +326,7 @@ script = ExtResource("1_q1u2h")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_lnuyu")
-animation = &"walk"
-frame = 12
-frame_progress = 0.42167
+animation = &"jump"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 position = Vector2(0.5, 2)

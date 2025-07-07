@@ -1,0 +1,106 @@
+[gd_scene load_steps=16 format=3 uid="uid://dvwp85sqs0gf6"]
+
+[ext_resource type="Script" path="res://coin.gd" id="1_877kp"]
+[ext_resource type="Texture2D" uid="uid://c36d615rpgvps" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/coin.png" id="2_o4341"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8barh"]
+atlas = ExtResource("2_o4341")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_odsw2"]
+atlas = ExtResource("2_o4341")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qupym"]
+atlas = ExtResource("2_o4341")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ciaah"]
+atlas = ExtResource("2_o4341")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5moxp"]
+atlas = ExtResource("2_o4341")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrytw"]
+atlas = ExtResource("2_o4341")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_p0v2p"]
+atlas = ExtResource("2_o4341")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtb1w"]
+atlas = ExtResource("2_o4341")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_grrd4"]
+atlas = ExtResource("2_o4341")
+region = Rect2(128, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pkpfx"]
+atlas = ExtResource("2_o4341")
+region = Rect2(144, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wri63"]
+atlas = ExtResource("2_o4341")
+region = Rect2(160, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h6x1p"]
+atlas = ExtResource("2_o4341")
+region = Rect2(176, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_yq0s6"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8barh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_odsw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qupym")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ciaah")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5moxp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrytw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_p0v2p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtb1w")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_grrd4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pkpfx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wri63")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h6x1p")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Coin" type="Node2D"]
+script = ExtResource("1_877kp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_yq0s6")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
