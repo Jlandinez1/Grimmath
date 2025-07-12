@@ -28,16 +28,10 @@ func _physics_process(delta: float) -> void:
 	if is_on_floor():
 		if direction == 0:
 			animated_sprite.play("idle")
-			animated_sprite.scale.x=1
-			animated_sprite.scale.y=1
 		else:
 			animated_sprite.play("walk")
-			animated_sprite.scale.x=1
-			animated_sprite.scale.y=1
 	else:
 		animated_sprite.play("jump")
-		animated_sprite.scale.x=2
-		animated_sprite.scale.y=2
 	
 	#Aplica el movimiento
 	if direction:
