@@ -1,10 +1,9 @@
-[gd_scene load_steps=9 format=3 uid="uid://b6r5q6hos7r4m"]
+[gd_scene load_steps=8 format=3 uid="uid://b6r5q6hos7r4m"]
 
 [ext_resource type="Script" path="res://Assets/Scripts/game_manager.gd" id="1_2lk0o"]
 [ext_resource type="PackedScene" uid="uid://dd58a15t0ecqq" path="res://Assets/Scenes/Player.tscn" id="1_gm788"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="2_igilx"]
 [ext_resource type="PackedScene" uid="uid://broq6cqpap5kg" path="res://Assets/Scenes/robot.tscn" id="3_v1t3e"]
-[ext_resource type="PackedScene" uid="uid://dvwp85sqs0gf6" path="res://Assets/Scenes/coin.tscn" id="5_daaey"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a45ju"]
 texture = ExtResource("2_igilx")
@@ -196,9 +195,5 @@ position = Vector2(674, 123)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="robot"]
 position = Vector2(-1, -3)
 shape = SubResource("RectangleShape2D_omt7u")
-
-[node name="Coin" parent="." instance=ExtResource("5_daaey")]
-position = Vector2(68, 98)
-scale = Vector2(0.5, 0.5)
 
 [connection signal="body_entered" from="robot" to="robot" method="_on_body_entered"]
