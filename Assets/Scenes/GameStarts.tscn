@@ -1,5 +1,6 @@
-[gd_scene load_steps=7 format=3 uid="uid://b6r5q6hos7r4m"]
+[gd_scene load_steps=8 format=3 uid="uid://b6r5q6hos7r4m"]
 
+[ext_resource type="Script" path="res://Assets/Scripts/game_manager.gd" id="1_2lk0o"]
 [ext_resource type="PackedScene" uid="uid://dd58a15t0ecqq" path="res://Assets/Scenes/Player.tscn" id="1_gm788"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="2_igilx"]
 [ext_resource type="PackedScene" uid="uid://broq6cqpap5kg" path="res://Assets/Scenes/robot.tscn" id="3_v1t3e"]
@@ -166,7 +167,10 @@ sources/0 = SubResource("TileSetAtlasSource_a45ju")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_omt7u"]
 size = Vector2(32.5, 78)
 
-[node name="Node2D2" type="Node2D"]
+[node name="Node2D" type="Node2D"]
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("1_2lk0o")
 
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_tht2x")
