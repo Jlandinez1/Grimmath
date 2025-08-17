@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=3 uid="uid://d0s0faejkk4cd"]
 
-[ext_resource type="Script" path="res://Assets/Scripts/menu.gd" id="1_rcdt0"]
+[ext_resource type="Script" uid="uid://qeo1t0npyb6n" path="res://Assets/Scripts/menu.gd" id="1_rcdt0"]
 [ext_resource type="Texture2D" uid="uid://brkd3a6yxdwbr" path="res://Assets/Sprites/menu.jpg" id="2_nimpc"]
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_iiken"]
 

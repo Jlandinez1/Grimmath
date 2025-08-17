@@ -1,6 +1,6 @@
 [gd_scene load_steps=33 format=3 uid="uid://dd58a15t0ecqq"]
 
-[ext_resource type="Script" path="res://Assets/Scripts/movement.gd" id="1_q1u2h"]
+[ext_resource type="Script" uid="uid://ccn2dlldejurv" path="res://Assets/Scripts/movement.gd" id="1_q1u2h"]
 [ext_resource type="Texture2D" uid="uid://ceymq8ncfnx8y" path="res://Assets/Sprites/Personaje/pERSONAJE99.png" id="2_c0k77"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_k7tvd"]

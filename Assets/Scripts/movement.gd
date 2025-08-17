@@ -31,7 +31,8 @@ func _physics_process(delta: float) -> void:
 		else:
 			animated_sprite.play("walk")
 	else:
-		animated_sprite.play("jump")
+		animated_sprite.play("idle")
+		#animated_sprite.play("jump")
 	
 	#Aplica el movimiento
 	if direction:
