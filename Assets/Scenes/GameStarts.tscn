@@ -246,7 +246,7 @@ position = Vector2(-186, 68)
 position = Vector2(710, -77)
 
 [node name="fab-IA_n" parent="." instance=ExtResource("6_vtudw")]
-position = Vector2(2165, 355)
+position = Vector2(2161, 361)
 
 [node name="Platform" parent="." instance=ExtResource("7_m8v5p")]
 position = Vector2(800, 375)
