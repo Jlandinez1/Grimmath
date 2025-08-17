@@ -1,0 +1,79 @@
+[gd_scene load_steps=7 format=3 uid="uid://b4xkd63853gkl"]
+
+[ext_resource type="Texture2D" uid="uid://bfktnl673an84" path="res://Assets/Sprites/Personaje/Viejo.png" id="1_ugw0p"]
+[ext_resource type="Script" uid="uid://dhj7xf6o1gvfu" path="res://Assets/Scripts/ControlOllama.gd" id="1_vcr8q"]
+[ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="2_j2edp"]
+[ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_vcr8q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ttep1"]
+atlas = ExtResource("1_ugw0p")
+region = Rect2(0, 0, 48, 72)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_j2edp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ttep1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="fab-IA_n" type="Node2D"]
+script = ExtResource("1_vcr8q")
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+
+[node name="FabIAn" type="AnimatedSprite2D" parent="."]
+position = Vector2(-328, -122)
+sprite_frames = SubResource("SpriteFrames_j2edp")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -299.0
+offset_top = -199.0
+offset_right = 299.0
+offset_bottom = 199.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.33, 0.33)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="Titulo" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_j2edp")
+theme_override_font_sizes/font_size = 10
+text = "Pregunta lo que necesites"
+
+[node name="Entrada" type="LineEdit" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_vcr8q")
+
+[node name="Buscar" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Buscar"
+
+[node name="Back" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Volver
+"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(598, 275)
+layout_mode = 2
+
+[node name="Respuesta" type="Label" parent="MarginContainer/VBoxContainer/ScrollContainer"]
+custom_minimum_size = Vector2(598, 275)
+layout_mode = 2
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/Buscar" to="." method="_on_buscar_pressed"]

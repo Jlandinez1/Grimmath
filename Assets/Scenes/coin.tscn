@@ -358,10 +358,12 @@ animations = [{
 radius = 7.07107
 
 [node name="Coin" type="Area2D"]
+collision_mask = 2
 script = ExtResource("1_50666")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 sprite_frames = SubResource("SpriteFrames_phv6f")
+autoplay = "default"
 frame = 17
 frame_progress = 0.05639
 
