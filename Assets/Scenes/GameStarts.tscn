@@ -1,12 +1,17 @@
 [gd_scene load_steps=14 format=3 uid="uid://b6r5q6hos7r4m"]
 
-[ext_resource type="Script" uid="uid://crb5wn5ufpvd6" path="res://Assets/Scripts/game_manager.gd" id="1_a0kbc"]
+[ext_resource type="Script" path="res://Assets/Scripts/game_manager.gd" id="1_a0kbc"]
 [ext_resource type="PackedScene" uid="uid://dd58a15t0ecqq" path="res://Assets/Scenes/Player.tscn" id="1_gm788"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="2_igilx"]
 [ext_resource type="PackedScene" uid="uid://broq6cqpap5kg" path="res://Assets/Scenes/robot.tscn" id="3_v1t3e"]
+<<<<<<< Updated upstream
 [ext_resource type="PackedScene" uid="uid://bvy8kgngccupa" path="res://Assets/Scenes/coin.tscn" id="5_48f1g"]
 [ext_resource type="PackedScene" uid="uid://b4xkd63853gkl" path="res://Assets/Scenes/fab-IA-n.tscn" id="6_vtudw"]
 [ext_resource type="PackedScene" uid="uid://cyl26e6axrgr7" path="res://Assets/Scenes/platform.tscn" id="7_m8v5p"]
+=======
+[ext_resource type="PackedScene" path="res://Assets/Scenes/coin.tscn" id="5_48f1g"]
+[ext_resource type="PackedScene" path="res://Assets/Scenes/fab-IA-n.tscn" id="6_vtudw"]
+>>>>>>> Stashed changes
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_a45ju"]
 texture = ExtResource("2_igilx")
