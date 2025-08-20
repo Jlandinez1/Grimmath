@@ -1,6 +1,6 @@
 [gd_scene load_steps=13 format=3 uid="uid://1ypvpkqgl51d"]
 
-[ext_resource type="Script" uid="uid://bal3tgmeh0fau" path="res://Assets/Scripts/options.gd" id="1_slpf0"]
+[ext_resource type="Script" path="res://Assets/Scripts/options.gd" id="1_slpf0"]
 [ext_resource type="Texture2D" uid="uid://brkd3a6yxdwbr" path="res://Assets/Sprites/menu.jpg" id="2_iar2b"]
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_m302m"]
 
@@ -106,9 +106,9 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_487qq")
 theme_override_styles/normal = SubResource("StyleBoxFlat_301yv")
 text = "volver"
 
-[connection signal="pressed" from="VBoxContainer/volume" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/volume" to="." method="_on_volume_pressed"]
-[connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="VBoxContainer/volume" to="." method="_on_play_pressed"]
 [connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_resolution_pressed"]
-[connection signal="pressed" from="VBoxContainer/back" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="VBoxContainer/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="VBoxContainer/back" to="." method="_on_quit_pressed"]
