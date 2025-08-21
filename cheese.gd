@@ -1,35 +1,39 @@
 extends Node2D
 
 var ratones : int = 0
-var cortes : int = 0
-
-@onready var queso = $Sprite2D
 @onready var label = $Label
-@onready var btn_comprobar = $Button
+@onready var input = $LineEdit
+@onready var btn = $Button
+@onready var mouse: AnimatedSprite2D = $Mouse
+
 
 func _ready():
 	iniciar_nivel()
 
 func iniciar_nivel():
-	# Generar número aleatorio de ratones entre 2 y 6
-	ratones = randi_range(2, 6)
-	cortes = 0
-	label.text = "Hay %d ratones, divide el queso en %d partes." % [ratones, ratones]
-	# Quitar cortes anteriores
-	if has_node("Line2D"):
-		$Line2D.clear_points()
+	ratones = randi_range(2, 8)  # Entre 2 y 8 ratones
+	label.text = "Hay %d ratones. ¿Qué fracción de queso le toca a cada uno?" % ratones
+	input.text = ""  # limpiar entrada
+	btn.text = "Enviar Respuesta"
+	mouse.play("idle")
+	mouse.position.x = -259
+	mouse.position.y = 20
 
-func _input(event):
-	# El jugador hace clic para "cortar" el queso
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		var pos = event.position
-		cortes += 1
-		if has_node("Line2D"):
-			$Line2D.add_point(pos)
-		print("Corte número:", cortes)
-
-func _on_Button_pressed():
-	if cortes == ratones:
-		label.text = "¡Correcto! Cada ratón tiene su pedazo 🐭🧀"
+func _on_button_pressed():
+	var respuesta = input.text.strip_edges()
+	var fraccion_correcta = "1/%d" % ratones
+	
+	if btn.text == "Reintentar":
+		get_tree().reload_current_scene()
+		return
+	
+	if respuesta == fraccion_correcta:
+		label.text = "¡Correcto! Cada ratón recibe %s 🐭🧀" % respuesta
+		mouse.position.x = -37
+		mouse.position.y = 20
+		
+		mouse.play("eat")
 	else:
-		label.text = "Ups... hiciste %d cortes y eran %d." % [cortes, ratones]
+		label.text = "Ups... la respuesta era %s" % fraccion_correcta
+		mouse.play("die")
+		btn.text = "Reintentar"
