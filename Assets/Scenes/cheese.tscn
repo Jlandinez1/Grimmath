@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://co6pl5vbmgwtr"]
+
+[ext_resource type="Script" uid="uid://cidin5cki7gfu" path="res://cheese.gd" id="1_nsbap"]
+[ext_resource type="Texture2D" uid="uid://dujb47tor0522" path="res://Assets/Sprites/Puzzle1/mouse sprites/Cheese.png" id="2_jump3"]
+[ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="3_jump3"]
+
+[node name="Cheese" type="Node2D"]
+script = ExtResource("1_nsbap")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_jump3")
+
+[node name="Camera2D" type="Camera2D" parent="Sprite2D"]
+zoom = Vector2(5, 5)
+
+[node name="Label" type="Label" parent="."]
+offset_left = -90.0
+offset_top = -57.0
+offset_right = 91.0
+offset_bottom = -18.0
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_jump3")
+theme_override_font_sizes/font_size = 10
+
+[node name="Line2D" type="Line2D" parent="."]
+
+[node name="Button" type="Button" parent="."]
+offset_left = -4.0
+offset_top = 11.0
+offset_right = 4.0
+offset_bottom = 19.0
