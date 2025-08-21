@@ -1,22 +1,189 @@
-[gd_scene load_steps=7 format=3 uid="uid://b4xkd63853gkl"]
+[gd_scene load_steps=31 format=3 uid="uid://b4xkd63853gkl"]
 
-[ext_resource type="Texture2D" uid="uid://bfktnl673an84" path="res://Assets/Sprites/Personaje/Viejo.png" id="1_ugw0p"]
 [ext_resource type="Script" uid="uid://dhj7xf6o1gvfu" path="res://Assets/Scripts/ControlOllama.gd" id="1_vcr8q"]
 [ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="2_j2edp"]
+[ext_resource type="Texture2D" uid="uid://souqa6c3agf0" path="res://Assets/Sprites/Personaje/ViejoIdle.png" id="2_vcr8q"]
+[ext_resource type="Texture2D" uid="uid://cww0b01lb8rr3" path="res://Assets/Sprites/Personaje/Viejohabla2.png" id="3_auejy"]
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_vcr8q"]
 
-[sub_resource type="AtlasTexture" id="AtlasTexture_ttep1"]
-atlas = ExtResource("1_ugw0p")
+[sub_resource type="AtlasTexture" id="AtlasTexture_auejy"]
+atlas = ExtResource("2_vcr8q")
 region = Rect2(0, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bsm4e"]
+atlas = ExtResource("2_vcr8q")
+region = Rect2(48, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1dvai"]
+atlas = ExtResource("2_vcr8q")
+region = Rect2(96, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vw7x0"]
+atlas = ExtResource("2_vcr8q")
+region = Rect2(144, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qksm"]
+atlas = ExtResource("2_vcr8q")
+region = Rect2(192, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i1plj"]
+atlas = ExtResource("2_vcr8q")
+region = Rect2(240, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b4h2d"]
+atlas = ExtResource("2_vcr8q")
+region = Rect2(288, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vdicq"]
+atlas = ExtResource("2_vcr8q")
+region = Rect2(336, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2hb31"]
+atlas = ExtResource("3_auejy")
+region = Rect2(0, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_r4i5h"]
+atlas = ExtResource("3_auejy")
+region = Rect2(48, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gpjva"]
+atlas = ExtResource("3_auejy")
+region = Rect2(96, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ed6yf"]
+atlas = ExtResource("3_auejy")
+region = Rect2(144, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tjtfl"]
+atlas = ExtResource("3_auejy")
+region = Rect2(192, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7pdc3"]
+atlas = ExtResource("3_auejy")
+region = Rect2(240, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m1h2c"]
+atlas = ExtResource("3_auejy")
+region = Rect2(288, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8eomk"]
+atlas = ExtResource("3_auejy")
+region = Rect2(336, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hi757"]
+atlas = ExtResource("3_auejy")
+region = Rect2(384, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_86fem"]
+atlas = ExtResource("3_auejy")
+region = Rect2(432, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_71grq"]
+atlas = ExtResource("3_auejy")
+region = Rect2(480, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bhyg1"]
+atlas = ExtResource("3_auejy")
+region = Rect2(528, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a460x"]
+atlas = ExtResource("3_auejy")
+region = Rect2(576, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_br8fe"]
+atlas = ExtResource("3_auejy")
+region = Rect2(624, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8n04s"]
+atlas = ExtResource("3_auejy")
+region = Rect2(672, 0, 48, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nndtp"]
+atlas = ExtResource("3_auejy")
+region = Rect2(720, 0, 48, 72)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_j2edp"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_ttep1")
+"texture": SubResource("AtlasTexture_auejy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bsm4e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1dvai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vw7x0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qksm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i1plj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b4h2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vdicq")
 }],
 "loop": true,
-"name": &"default",
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2hb31")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_r4i5h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gpjva")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ed6yf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tjtfl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7pdc3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m1h2c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8eomk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hi757")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_86fem")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_71grq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bhyg1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a460x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_br8fe")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8n04s")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nndtp")
+}],
+"loop": true,
+"name": &"talk",
 "speed": 5.0
 }]
 
@@ -28,6 +195,8 @@ script = ExtResource("1_vcr8q")
 [node name="FabIAn" type="AnimatedSprite2D" parent="."]
 position = Vector2(-320, -124)
 sprite_frames = SubResource("SpriteFrames_j2edp")
+animation = &"talk"
+autoplay = "idle"
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 anchors_preset = 8

@@ -286,7 +286,7 @@ position = Vector2(-23, -26)
 zoom = Vector2(2.5, 2.5)
 
 [node name="fab-IA_n" parent="." instance=ExtResource("4_pfv4s")]
-position = Vector2(2890, 565)
+position = Vector2(2890, 568)
 
 [node name="Platforms" type="Node" parent="."]
 
