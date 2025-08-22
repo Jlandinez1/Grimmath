@@ -185,12 +185,12 @@ animations = [{
 "texture": SubResource("AtlasTexture_1ini4")
 }],
 "loop": true,
-"name": &"run",
+"name": &"walk",
 "speed": 10.0
 }]
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D"]
 sprite_frames = SubResource("SpriteFrames_oeead")
-animation = &"eat"
+animation = &"walk"
 autoplay = "idle"
-frame_progress = 0.574483
+frame_progress = 0.914806

@@ -184,7 +184,7 @@ animations = [{
 }],
 "loop": true,
 "name": &"talk",
-"speed": 5.0
+"speed": 10.0
 }]
 
 [node name="fab-IA_n" type="Node2D"]
