@@ -151,7 +151,7 @@ layer_0/tile_data = PackedInt32Array(-655379, 262144, 14, -589843, 262144, 14, -
 [node name="Puzzle 1" type="Node" parent="."]
 
 [node name="Queso" type="Sprite2D" parent="Puzzle 1"]
-position = Vector2(647, -4)
+position = Vector2(1641, -10)
 scale = Vector2(3, 3)
 texture = ExtResource("2_jump3")
 
@@ -189,7 +189,7 @@ theme_override_font_sizes/font_size = 12
 text = "enviar Respuesta"
 
 [node name="Mouse" parent="Puzzle 1" instance=ExtResource("6_w8ma2")]
-position = Vector2(-169, 2)
+position = Vector2(1473, -8)
 scale = Vector2(2, 2)
 
 [node name="Camera2D" type="Camera2D" parent="Puzzle 1/Mouse"]
@@ -237,5 +237,41 @@ theme_override_fonts/font = ExtResource("4_g4ya1")
 theme_override_font_sizes/font_size = 12
 text = "enviar Respuesta"
 
+[node name="Puzzle 3" type="Node" parent="."]
+
+[node name="Label3" type="Label" parent="Puzzle 3"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 978.0
+offset_top = -54.0
+offset_right = 1159.0
+offset_bottom = -17.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_jump3")
+theme_override_font_sizes/font_size = 10
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LineEdit3" type="LineEdit" parent="Puzzle 3"]
+offset_left = 1504.0
+offset_top = 40.0
+offset_right = 1789.0
+offset_bottom = 106.0
+theme_override_fonts/font = ExtResource("3_jump3")
+theme_override_font_sizes/font_size = 16
+placeholder_text = "Digite su respuesta"
+
+[node name="Button3" type="Button" parent="Puzzle 3"]
+offset_left = 1565.0
+offset_top = 137.0
+offset_right = 1732.0
+offset_bottom = 158.0
+theme_override_fonts/font = ExtResource("4_g4ya1")
+theme_override_font_sizes/font_size = 12
+text = "enviar Respuesta"
+
 [connection signal="pressed" from="Puzzle 1/Button1" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Puzzle 2/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Puzzle 3/Button3" to="." method="_on_button_3_pressed"]
