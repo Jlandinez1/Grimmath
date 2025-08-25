@@ -358,6 +358,7 @@ animations = [{
 radius = 7.07107
 
 [node name="Coin" type="Area2D"]
+scale = Vector2(0.6, 0.6)
 collision_mask = 2
 script = ExtResource("1_50666")
 
