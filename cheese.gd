@@ -1,5 +1,6 @@
 extends Node2D
 
+#Variables Globales del minijuego de fracciones
 var ratones : int = 0
 var ratones2 : int = 0
 var ratones3 : int = 0
