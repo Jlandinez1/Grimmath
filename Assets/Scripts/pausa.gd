@@ -6,7 +6,7 @@ extends CanvasLayer
 @onready var quit_button = $Panel/VBoxContainer/Quit
 
 func _ready() -> void:
-	# Al inicio el menú está oculto
+	process_mode = Node.PROCESS_MODE_ALWAYS  # Permite funcionar en pausa
 	panel.visible = false
 	
 	# Conectar botones
@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	# Detecta la tecla Esc para pausar/reanudar
-	if event.is_action_pressed("ui_cancel"): # "ui_cancel" suele ser ESC
+	if event.is_action_pressed("pausa"): # "ui_cancel" suele ser ESC
 		_toggle_pause()
 
 func _toggle_pause():
