@@ -8,11 +8,6 @@ extends CanvasLayer
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS  # Sin esta linea el menu tambien queda en pausa y no funciona
 	panel.visible = false #Al iniciar el juego el menu no es visible
-	
-	# Conectar botones
-	resume_button.pressed.connect(_on_resume_pressed)
-	restart_button.pressed.connect(_on_restart_pressed)
-	quit_button.pressed.connect(_on_quit_pressed)
 
 func _input(event: InputEvent) -> void:
 	# Detecta la tecla Esc para pausar/reanudar

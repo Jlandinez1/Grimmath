@@ -1,5 +1,6 @@
-[gd_scene load_steps=3 format=3 uid="uid://cg1mqs61vpca2"]
+[gd_scene load_steps=4 format=3 uid="uid://cg1mqs61vpca2"]
 
+[ext_resource type="Script" uid="uid://cbbxj1uly87go" path="res://Assets/Scripts/selector_de_niveles.gd" id="1_6pjyl"]
 [ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="1_me5n5"]
 [ext_resource type="Texture2D" uid="uid://iqxs2fjos27h" path="res://Assets/Sprites/Puzzle1/Icon-Fractions.png" id="2_6pjyl"]
 
@@ -10,6 +11,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_6pjyl")
 
 [node name="ColorRect" type="ColorRect" parent="."]
 layout_mode = 0
