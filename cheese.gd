@@ -148,8 +148,6 @@ func _on_entendido_pressed() -> void:
 	tween.tween_property(mouse, "position:x", 2218, 2.0)  # 2 segundos de duración #Despues de la explicacion
 
 
-
-
 # --- Helpers ---
 func gcd(a: int, b: int) -> int:
 	a = abs(a)
@@ -173,7 +171,7 @@ func mcd(a: int, b: int) -> int:
 		a = temp
 	return a
 
-# --- Puzzle 1.3 (handler corregido) ---
+# --- Puzzle 1.3 ---
 func _on_button_3_pressed() -> void:
 	var respuesta3 = line_edit_3.text.strip_edges()
 	respuesta3 = respuesta3.replace(" ", "")  # quita espacios internos: "1 / 3" -> "1/3"
@@ -182,10 +180,12 @@ func _on_button_3_pressed() -> void:
 	var ratas = int(ratones3) / 2
 	var fraccion_correcta3 = "1/" + str(ratas)
 
-	# reinicio si corresponde
-	if button_3.text == "Reintentar" or button_3.text == "Finalizar":
-		iniciar_nivel()
-		mouse.position.x = 2218
+	if button_2.text == "Reintentar":
+		get_tree().reload_current_scene()
+		return
+		
+	if button_2.text == "Finalizar":
+		get_tree().change_scene_to_file("res://Assets/Scenes/world.tscn")
 		return
 
 	# validación formato a/b
