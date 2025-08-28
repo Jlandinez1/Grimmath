@@ -240,7 +240,7 @@ text = "RONDA 1"
 horizontal_alignment = 1
 
 [node name="Mouse" parent="Puzzle 1" instance=ExtResource("6_w8ma2")]
-position = Vector2(1456, 5)
+position = Vector2(3235, 61)
 scale = Vector2(2, 2)
 
 [node name="Camera2D" type="Camera2D" parent="Puzzle 1/Mouse"]
@@ -375,9 +375,33 @@ texture = ExtResource("8_0vmjb")
 region_enabled = true
 region_rect = Rect2(124, 44, 147, 152)
 
+[node name="Puntaje" type="Node" parent="."]
+
+[node name="Label4" type="Label" parent="Puntaje"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 2357.0
+offset_top = -84.0
+offset_right = 2945.0
+offset_bottom = -6.0
+grow_horizontal = 2
+size_flags_horizontal = 4
+theme_override_fonts/font = ExtResource("3_jump3")
+theme_override_font_sizes/font_size = 24
+text = "FELICIDADES, TU PUNTAJE ES:
+
+1500"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Finish" type="Timer" parent="Puntaje"]
+wait_time = 5.0
+
 [connection signal="timeout" from="Idle" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="Instrucciones/iniciar" to="." method="_on_iniciar_pressed"]
 [connection signal="pressed" from="Puzzle 1/Button1" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Puzzle 2/Button2" to="." method="_on_button_2_pressed"]
 [connection signal="pressed" from="Puzzle 3/Button3" to="." method="_on_button_3_pressed"]
 [connection signal="pressed" from="Explicacion Simplificacion/Entendido" to="." method="_on_entendido_pressed"]
+[connection signal="timeout" from="Puntaje/Finish" to="." method="_on_finish_timeout"]
