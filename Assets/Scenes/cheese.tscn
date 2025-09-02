@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://co6pl5vbmgwtr"]
+[gd_scene load_steps=13 format=3 uid="uid://co6pl5vbmgwtr"]
 
 [ext_resource type="Script" uid="uid://cidin5cki7gfu" path="res://cheese.gd" id="1_nsbap"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="2_5dmv6"]
@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b1oc2pe3mjpsf" path="res://Assets/Scenes/Mouse.tscn" id="6_w8ma2"]
 [ext_resource type="PackedScene" uid="uid://cxrkrjfba8sfh" path="res://Assets/Scenes/pausa.tscn" id="7_4knqj"]
 [ext_resource type="Texture2D" uid="uid://dcwur8h2x8kko" path="res://Assets/Sprites/Puzzle1/Simplificacion.png" id="8_0vmjb"]
+[ext_resource type="AudioStream" uid="uid://brfpcdddn7d2d" path="res://Assets/Music/Fracciones.mp3" id="10_71jlk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w8ma2"]
 texture = ExtResource("2_5dmv6")
@@ -381,14 +382,14 @@ region_rect = Rect2(124, 44, 147, 152)
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = 2357.0
-offset_top = -84.0
-offset_right = 2945.0
-offset_bottom = -6.0
+offset_left = 2393.0
+offset_top = -83.0
+offset_right = 2933.0
+offset_bottom = -5.0
 grow_horizontal = 2
 size_flags_horizontal = 4
 theme_override_fonts/font = ExtResource("3_jump3")
-theme_override_font_sizes/font_size = 24
+theme_override_font_sizes/font_size = 22
 text = "FELICIDADES, TU PUNTAJE ES:
 
 1500"
@@ -397,6 +398,14 @@ vertical_alignment = 1
 
 [node name="Finish" type="Timer" parent="Puntaje"]
 wait_time = 5.0
+
+[node name="Minijuego" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("10_71jlk")
+autoplay = true
+max_distance = 4096.0
+attenuation = 0.0106722
+panning_strength = 1.82
+bus = &"Music"
 
 [connection signal="timeout" from="Idle" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="Instrucciones/iniciar" to="." method="_on_iniciar_pressed"]
