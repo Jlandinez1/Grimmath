@@ -329,7 +329,9 @@ libraries = {
 }
 autoplay = "MOVE"
 
-[node name="Coin" parent="." instance=ExtResource("6_pfv4s")]
+[node name="Coins" type="Node" parent="."]
+
+[node name="Coin" parent="Coins" instance=ExtResource("6_pfv4s")]
 position = Vector2(167, -10)
 
 [node name="Pausa" parent="." instance=ExtResource("8_44f6d")]
@@ -377,6 +379,5 @@ autoplay = true
 max_polyphony = 2
 bus = &"Music"
 
-[node name="fab_IA-n" type="AudioStreamPlayer2D" parent="."]
-position = Vector2(2870, 472)
-max_distance = 4096.0
+[node name="Coin" parent="." instance=ExtResource("6_pfv4s")]
+position = Vector2(471, 393)

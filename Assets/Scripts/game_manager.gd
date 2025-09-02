@@ -10,3 +10,5 @@ func add_coin():
 func add_score():
 	score += 500
 	print(score)
+	
+	

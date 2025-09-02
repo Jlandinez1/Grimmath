@@ -39,6 +39,18 @@ theme_override_fonts/font = ExtResource("1_me5n5")
 theme_override_font_sizes/font_size = 32
 text = "Numeros Primos"
 
+[node name="Potenciacion" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_me5n5")
+theme_override_font_sizes/font_size = 32
+text = "Potenciacion y Radicacion"
+
+[node name="MCM y MCD" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_me5n5")
+theme_override_font_sizes/font_size = 32
+text = "MCM y MCD"
+
 [node name="Fracciones" type="Button" parent="VBoxContainer"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_me5n5")
