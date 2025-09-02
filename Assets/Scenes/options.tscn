@@ -1,17 +1,8 @@
-[gd_scene load_steps=13 format=3 uid="uid://1ypvpkqgl51d"]
+[gd_scene load_steps=10 format=3 uid="uid://1ypvpkqgl51d"]
 
 [ext_resource type="Script" uid="uid://bal3tgmeh0fau" path="res://Assets/Scripts/options.gd" id="1_slpf0"]
 [ext_resource type="Texture2D" uid="uid://brkd3a6yxdwbr" path="res://Assets/Sprites/menu.jpg" id="2_iar2b"]
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_m302m"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_75voi"]
-bg_color = Color(0.286275, 0.129412, 0.537255, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m8ln5"]
-bg_color = Color(0.43214, 0.22815, 0.774267, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgxtv"]
-bg_color = Color(0.136442, 0.046053, 0.278039, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r8bh4"]
 bg_color = Color(0.286275, 0.129412, 0.537255, 1)
@@ -71,20 +62,36 @@ anchor_bottom = 0.5
 offset_left = -181.5
 offset_top = -101.5
 offset_right = 181.5
-offset_bottom = 101.5
+offset_bottom = 148.5
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 22
 
-[node name="volume" type="Button" parent="VBoxContainer"]
+[node name="ColorRect" type="ColorRect" parent="VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 3
+color = Color(0.137255, 0.0470588, 0.278431, 1)
+
+[node name="Label" type="Label" parent="VBoxContainer/ColorRect"]
+layout_mode = 0
+offset_left = 87.5
+offset_top = 6.5
+offset_right = 283.5
+offset_bottom = 38.5
 theme_override_fonts/font = ExtResource("3_m302m")
 theme_override_font_sizes/font_size = 32
-theme_override_styles/hover = SubResource("StyleBoxFlat_75voi")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_m8ln5")
-theme_override_styles/normal = SubResource("StyleBoxFlat_vgxtv")
-text = "volumen"
+text = "Volumen"
+horizontal_alignment = 1
+
+[node name="volume" type="HSlider" parent="VBoxContainer/ColorRect"]
+layout_mode = 2
+offset_left = 11.5
+offset_top = 21.5
+offset_right = 349.5
+offset_bottom = 82.5
+size_flags_vertical = 3
+min_value = -40.0
+max_value = 0.0
 
 [node name="resolution" type="Button" parent="VBoxContainer"]
 layout_mode = 2
@@ -106,8 +113,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_487qq")
 theme_override_styles/normal = SubResource("StyleBoxFlat_301yv")
 text = "volver"
 
-[connection signal="pressed" from="VBoxContainer/volume" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="VBoxContainer/volume" to="." method="_on_volume_pressed"]
+[connection signal="value_changed" from="VBoxContainer/ColorRect/volume" to="." method="_on_volume_value_changed"]
 [connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_resolution_pressed"]
 [connection signal="pressed" from="VBoxContainer/back" to="." method="_on_quit_pressed"]

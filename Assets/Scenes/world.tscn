@@ -333,7 +333,6 @@ autoplay = "MOVE"
 position = Vector2(167, -10)
 
 [node name="Pausa" parent="." instance=ExtResource("8_44f6d")]
-visible = false
 
 [node name="Letreros" type="Node" parent="."]
 
