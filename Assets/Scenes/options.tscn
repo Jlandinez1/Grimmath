@@ -114,7 +114,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_301yv")
 text = "volver"
 
 [connection signal="value_changed" from="VBoxContainer/ColorRect/volume" to="." method="_on_volume_value_changed"]
-[connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_resolution_pressed"]
-[connection signal="pressed" from="VBoxContainer/back" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_settings_pressed"]
 [connection signal="pressed" from="VBoxContainer/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="VBoxContainer/back" to="." method="_on_quit_pressed"]

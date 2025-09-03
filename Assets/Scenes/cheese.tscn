@@ -1,8 +1,7 @@
-[gd_scene load_steps=13 format=3 uid="uid://co6pl5vbmgwtr"]
+[gd_scene load_steps=12 format=3 uid="uid://co6pl5vbmgwtr"]
 
 [ext_resource type="Script" uid="uid://cidin5cki7gfu" path="res://cheese.gd" id="1_nsbap"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="2_5dmv6"]
-[ext_resource type="Script" uid="uid://crb5wn5ufpvd6" path="res://Assets/Scripts/game_manager.gd" id="2_5j6ji"]
 [ext_resource type="Texture2D" uid="uid://dujb47tor0522" path="res://Assets/Sprites/Puzzle1/mouse sprites/Cheese.png" id="2_jump3"]
 [ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="3_jump3"]
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="4_g4ya1"]
@@ -11,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://dcwur8h2x8kko" path="res://Assets/Sprites/Puzzle1/Simplificacion.png" id="8_0vmjb"]
 [ext_resource type="AudioStream" uid="uid://brfpcdddn7d2d" path="res://Assets/Music/Fracciones.mp3" id="10_71jlk"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w8ma2"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_71jlk"]
 texture = ExtResource("2_5dmv6")
 0:0/0 = 0
 1:0/0 = 0
@@ -142,13 +141,10 @@ texture = ExtResource("2_5dmv6")
 3:15/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_4knqj"]
-sources/0 = SubResource("TileSetAtlasSource_w8ma2")
+sources/0 = SubResource("TileSetAtlasSource_71jlk")
 
 [node name="Cheese" type="Node2D"]
 script = ExtResource("1_nsbap")
-
-[node name="GameManager" type="Node" parent="."]
-script = ExtResource("2_5j6ji")
 
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_4knqj")

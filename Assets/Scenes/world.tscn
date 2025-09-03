@@ -1,6 +1,7 @@
-[gd_scene load_steps=24 format=3 uid="uid://26ag2a13tdtr"]
+[gd_scene load_steps=25 format=3 uid="uid://26ag2a13tdtr"]
 
 [ext_resource type="Script" uid="uid://crb5wn5ufpvd6" path="res://Assets/Scripts/game_manager.gd" id="1_31mi3"]
+[ext_resource type="PackedScene" uid="uid://d00act6fuatto" path="res://Assets/Scenes/hud.tscn" id="1_sol70"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="1_vost8"]
 [ext_resource type="PackedScene" uid="uid://dd58a15t0ecqq" path="res://Assets/Scenes/Player.tscn" id="2_iacna"]
 [ext_resource type="PackedScene" uid="uid://cyl26e6axrgr7" path="res://Assets/Scenes/platform.tscn" id="3_dv8ie"]
@@ -280,7 +281,10 @@ size = Vector2(82, 40)
 
 [node name="World" type="Node2D"]
 
+[node name="HUD" parent="." instance=ExtResource("1_sol70")]
+
 [node name="GameManager" type="Node" parent="."]
+unique_name_in_owner = true
 script = ExtResource("1_31mi3")
 
 [node name="TileMap" type="TileMap" parent="."]
@@ -329,11 +333,6 @@ libraries = {
 }
 autoplay = "MOVE"
 
-[node name="Coins" type="Node" parent="."]
-
-[node name="Coin" parent="Coins" instance=ExtResource("6_pfv4s")]
-position = Vector2(167, -10)
-
 [node name="Pausa" parent="." instance=ExtResource("8_44f6d")]
 
 [node name="Letreros" type="Node" parent="."]
@@ -379,5 +378,9 @@ autoplay = true
 max_polyphony = 2
 bus = &"Music"
 
+[node name="Coin2" parent="." instance=ExtResource("6_pfv4s")]
+position = Vector2(167, -10)
+
 [node name="Coin" parent="." instance=ExtResource("6_pfv4s")]
 position = Vector2(471, 393)
+id_moneda = "moneda_2"

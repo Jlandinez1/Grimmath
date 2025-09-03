@@ -6,7 +6,6 @@ var ratones2 = (randi_range(2, 8) * 2) #Se le asigna un numero aleatorio Entre 4
 var ratones3 = (randi_range(2, 8) * 2) #Se le asigna un numero aleatorio Entre 4 y 16 ratones
 @onready var camera: Camera2D = $"Puzzle 1/Mouse/Camera2D"
 @onready var queso: Sprite2D = $"Puzzle 1/Queso"
-@onready var game_manager: Node = $GameManager
 @onready var mouse: AnimatedSprite2D = $"Puzzle 1/Mouse"
 @onready var idle: Timer = $Idle
 @onready var finish: Timer = $Puntaje/Finish
@@ -106,7 +105,7 @@ func _on_button_pressed(): #Boton de la primera ronda
 		#Cambia la posicion del queso para que el raton lo coma
 		queso.position.x = -219
 		queso.position.y = -2
-		game_manager.add_score() #Agregamos puntaje con ayuda del game_manager
+		GameManager.add_score() #Agregamos puntaje con ayuda del game_manager
 		mouse.play("eat") #Iniciamos la animacion de comer del raton
 		button_1.text = "Siguiente Ronda" #Cambiamos el texto del boton a siguiente ronda
 	else: #Si la respuesta es incorrecta
@@ -143,7 +142,7 @@ func _on_button_2_pressed() -> void: #Boton de la segunda Ronda
 		queso.position.y = -2
 		mouse.play("eat") #Iniciamos la animacion de comer
 		button_2.text = "Siguiente Ronda" #Cambiamos el texto del boton para que diga siguiente ronda
-		game_manager.add_score() #Añadimos el puntaje con el game manager
+		GameManager.add_score() #Añadimos el puntaje con el game manager
 	else: #Si la respuesta del usuario es diferente a la correcta
 		label_2.text = "Ups... la respuesta era %s" % fraccion_correcta2 #Cambiamos el texto del label
 		mouse.play("die") #Iniciamos la animacion de muerte del raton
@@ -221,7 +220,7 @@ func _on_button_3_pressed() -> void:
 		queso.position = Vector2(2251, -2) #Cambiamos la posicion del queso
 		mouse.play("eat") #Cambiamos la animacion del raton a comer
 		button_3.text = "Finalizar" #El texto del boton cambia a finalizar
-		game_manager.add_score() #Añadimos puntaje con ayuda del game manager
+		GameManager.add_score() #Añadimos puntaje con ayuda del game manager
 	else: #Si la opcion no es correcta
 		#Cambiamos la posicion del queso
 		label_3.text = "Ups... la respuesta correcta es " + fraccion_correcta3

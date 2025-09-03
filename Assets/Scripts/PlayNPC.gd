@@ -7,8 +7,9 @@ var jugador_en_area: bool = false
 @onready var control: Control = $CanvasLayer/Control
 @onready var operaciones_basicas: Button = $"CanvasLayer/Control/VBoxContainer2/Operaciones Basicas"
 @onready var numeros_primos: Button = $"CanvasLayer/Control/VBoxContainer2/Numeros Primos"
+@onready var potenciacion: Button = $CanvasLayer/Control/VBoxContainer2/Potenciacion
+@onready var mcm_y_mcd: Button = $"CanvasLayer/Control/VBoxContainer2/MCM y MCD"
 @onready var fracciones: Button = $CanvasLayer/Control/VBoxContainer2/Fracciones
-
 
 func _ready() -> void:
 	control.visible = false
@@ -33,3 +34,6 @@ func _input(event: InputEvent) -> void:
 
 func _on_fracciones_pressed() -> void:
 	get_tree().change_scene_to_file("res://Assets/Scenes/cheese.tscn")
+
+func _on_numeros_primos_pressed() -> void:
+	get_tree().change_scene_to_file("res://Assets/Scenes/numeros_primos.tscn")

@@ -15,6 +15,10 @@ run/main_scene="res://Assets/Scenes/menu.tscn"
 config/features=PackedStringArray("4.4", "Forward Plus")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GameManager="*res://Assets/Scripts/game_manager.gd"
+
 [file_customization]
 
 folder_colors={
