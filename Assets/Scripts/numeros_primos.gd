@@ -19,13 +19,18 @@ const MATRIZ = [
 	[25, 87, 93, 5, 64, 18, 92, 61, 80, 75, 63, 13, 77, 90, 42],
 	[27, 48, 85, 36, 25, 81, 72, 45, 9, 21, 51, 74, 14, 95, 44]
 ]
-@onready var grid: GridContainer = $GridContainer
-@onready var check_button: Button = $Check
+@onready var grid: GridContainer = $BAT/GridContainer
+@onready var check_button: Button = $BAT/Check
+@onready var camera: Camera2D = $Camera2D
+@onready var finish: Timer = $Puntaje/Finish
+
 
 # Guardamos los botones en una lista
 var botones = []
 
 func _ready():
+	camera.position.x = 0
+	camera.position.y = 32
 	grid.columns = COLUMNAS
 	crear_celdas()
 	check_button.connect("pressed", Callable(self, "_on_check_pressed"))
@@ -61,8 +66,9 @@ func _on_check_pressed():
 
 	# Al final, si no hubo errores ni olvidos
 	if gano:
-		get_tree().change_scene_to_file("res://Assets/Scenes/world.tscn")
-		GameManager.add_score()
+		var tween = get_tree().create_tween() #Inicilizamos una animacion para mover al raton a la ronda 3 
+		tween.tween_property(camera, "position:x", 1146, 2.0)
+		finish.start()
 
 func es_primo(n: int) -> bool:
 	if n < 2:
@@ -77,3 +83,7 @@ func es_primo(n: int) -> bool:
 			return false
 		i += 2
 	return true
+
+func _on_finish_timeout() -> void:
+	get_tree().change_scene_to_file("res://Assets/Scenes/world.tscn")
+	GameManager.add_score()

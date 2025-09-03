@@ -391,6 +391,7 @@ text = "FELICIDADES, TU PUNTAJE ES:
 1500"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Finish" type="Timer" parent="Puntaje"]
 wait_time = 5.0

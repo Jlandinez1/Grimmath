@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://d00act6fuatto"]
+[gd_scene load_steps=5 format=3 uid="uid://d00act6fuatto"]
 
 [ext_resource type="Texture2D" uid="uid://bvl21c5nucjlu" path="res://Assets/Sprites/Moneda/Moneda 2.png" id="1_71ymp"]
+[ext_resource type="Script" uid="uid://181x6ng0sldb" path="res://Assets/Scripts/hud.gd" id="1_xs5ck"]
 [ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="2_th0pt"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_th0pt"]
@@ -8,6 +9,7 @@ atlas = ExtResource("1_71ymp")
 region = Rect2(0, 0, 32, 32)
 
 [node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_xs5ck")
 
 [node name="TextureRect" type="TextureRect" parent="."]
 offset_left = 9.0

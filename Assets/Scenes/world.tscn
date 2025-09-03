@@ -378,9 +378,10 @@ autoplay = true
 max_polyphony = 2
 bus = &"Music"
 
-[node name="Coin2" parent="." instance=ExtResource("6_pfv4s")]
+[node name="Coin1" parent="." instance=ExtResource("6_pfv4s")]
 position = Vector2(167, -10)
+id_moneda = "0"
 
-[node name="Coin" parent="." instance=ExtResource("6_pfv4s")]
+[node name="Coin2" parent="." instance=ExtResource("6_pfv4s")]
 position = Vector2(471, 393)
-id_moneda = "moneda_2"
+id_moneda = "1"
