@@ -29,11 +29,16 @@ const MATRIZ = [
 var botones = []
 
 func _ready():
-	camera.position.x = 0
-	camera.position.y = 32
+	camera.position.x = -1985
+	camera.position.y = -6
 	grid.columns = COLUMNAS
 	crear_celdas()
 	check_button.connect("pressed", Callable(self, "_on_check_pressed"))
+	
+func _on_entendido_pressed() -> void:
+	camera.position.x = 0
+	camera.position.y = 32
+
 
 func crear_celdas():
 	for fila in MATRIZ:
