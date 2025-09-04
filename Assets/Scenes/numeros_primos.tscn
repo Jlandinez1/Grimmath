@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="3_kxy13"]
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_v5jgh"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_lxpf0"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v5jgh"]
 texture = ExtResource("1_v5jgh")
 0:0/0 = 0
 1:0/0 = 0
@@ -136,7 +136,7 @@ texture = ExtResource("1_v5jgh")
 3:15/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_asivy"]
-sources/0 = SubResource("TileSetAtlasSource_lxpf0")
+sources/0 = SubResource("TileSetAtlasSource_v5jgh")
 
 [node name="Numeros Primos" type="Node2D"]
 script = ExtResource("1_asivy")

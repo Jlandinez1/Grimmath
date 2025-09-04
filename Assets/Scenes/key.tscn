@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://ci76w3hrowxfb"]
+
+[ext_resource type="Script" uid="uid://cnc26i67t31kr" path="res://Assets/Scripts/key.gd" id="1_ew0qg"]
+[ext_resource type="Texture2D" uid="uid://bdgw5t1ieqf35" path="res://Assets/Sprites/MCM y MCD/Key.png" id="2_qhuly"]
+[ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_sa5d4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u22ij"]
+size = Vector2(219, 217)
+
+[node name="Key" type="Area2D"]
+script = ExtResource("1_ew0qg")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(36, 38.5)
+scale = Vector2(3, 3)
+texture = ExtResource("2_qhuly")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 83.0
+offset_top = -101.0
+offset_right = 159.0
+offset_bottom = -69.0
+rotation = 0.137881
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_sa5d4")
+theme_override_font_sizes/font_size = 32
+text = "2"
+horizontal_alignment = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(55.5, -12.5)
+shape = SubResource("RectangleShape2D_u22ij")
