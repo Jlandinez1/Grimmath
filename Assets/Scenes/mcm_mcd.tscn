@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3 uid="uid://5ptj2a822bvd"]
+[gd_scene load_steps=14 format=3 uid="uid://5ptj2a822bvd"]
 
 [ext_resource type="Script" uid="uid://bqbk1vw3tdxqm" path="res://Assets/Scripts/mcm_mcd.gd" id="1_bs5f4"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="2_fr76f"]
@@ -8,6 +8,8 @@
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="5_yj402"]
 [ext_resource type="PackedScene" uid="uid://ci76w3hrowxfb" path="res://Assets/Scenes/key.tscn" id="6_lldbm"]
 [ext_resource type="PackedScene" uid="uid://bmydok0dwkvgm" path="res://Assets/Scenes/incorrect_key.tscn" id="7_wh5hr"]
+[ext_resource type="Script" uid="uid://4plnho6sbh5s" path="res://Assets/Scenes/lock_mcd.gd" id="9_7eq3b"]
+[ext_resource type="Script" uid="uid://dqidqxecohd86" path="res://Assets/Scripts/key_MCD.gd" id="10_paage"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7eq3b"]
 texture = ExtResource("2_fr76f")
@@ -296,7 +298,7 @@ text = "Entendido"
 [node name="MCD" type="Node" parent="."]
 
 [node name="LockMCD" type="Area2D" parent="MCD"]
-script = ExtResource("3_lldbm")
+script = ExtResource("9_7eq3b")
 
 [node name="Sprite2D" type="Sprite2D" parent="MCD/LockMCD"]
 position = Vector2(4491, 178)
@@ -339,6 +341,16 @@ theme_override_font_sizes/font_size = 24
 text = "Encuentra el Minimo Comun Multiplo para abrir el candado"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="KeyMCD" parent="MCD" instance=ExtResource("6_lldbm")]
+position = Vector2(4091, 463)
+script = ExtResource("10_paage")
+
+[node name="Incorrect_KeyMCD" parent="MCD" instance=ExtResource("7_wh5hr")]
+position = Vector2(4788, 451)
+
+[node name="Incorrect_KeyMCD2" parent="MCD" instance=ExtResource("7_wh5hr")]
+position = Vector2(4451, 515)
 
 [connection signal="timeout" from="NextLevel" to="." method="_on_next_level_timeout"]
 [connection signal="pressed" from="InstruccionesMCM/Entendido" to="." method="_on_entendido_pressed"]
