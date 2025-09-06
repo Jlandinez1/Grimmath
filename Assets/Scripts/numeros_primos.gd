@@ -1,9 +1,10 @@
 extends Node2D
 
-const FILAS = 13
-const COLUMNAS = 15
+#Vamos a crear constantes para filas y columnas ya que estas no varian
+const FILAS = 13 #Horizontales
+const COLUMNAS = 15 #Verticales
 
-# Matriz fija (ejemplo 10x10, puedes llenarla con los números de tu hoja)
+#Creamos la matriz fija, que tenga la misma cantidad de filas y columnas para que cuando se imprima no se desfigure
 const MATRIZ = [
 	[4, 36, 24, 99, 26, 10, 42, 93, 64, 76, 33, 25, 38, 88, 26],
 	[6, 39, 9, 6, 56, 52, 89, 42, 83, 82, 34, 58, 57, 69, 28],
@@ -19,84 +20,89 @@ const MATRIZ = [
 	[25, 87, 93, 5, 64, 18, 92, 61, 80, 75, 63, 13, 77, 90, 42],
 	[27, 48, 85, 36, 25, 81, 72, 45, 9, 21, 51, 74, 14, 95, 44]
 ]
+
+#Creamos las variables de los nodos con los que vamos a trabajar
 @onready var grid: GridContainer = $BAT/GridContainer
 @onready var check_button: Button = $BAT/Check
 @onready var camera: Camera2D = $Camera2D
 @onready var finish: Timer = $Puntaje/Finish
 
 
-# Guardamos los botones en una lista
-var botones = []
+# Guardamos los botones que se crean junto a su numero
+var botones = [] #Es un diccionario
 
-func _ready():
+func _ready(): 
+#Cuando inicia el juego vamos a posicionar la camara en las instrucciones
 	camera.position.x = -1985
 	camera.position.y = -6
-	grid.columns = COLUMNAS
-	crear_celdas()
-	check_button.connect("pressed", Callable(self, "_on_check_pressed"))
+	grid.columns = COLUMNAS #Definimos la cantidad de columnas del grid
+	crear_celdas() #Creamos los botones
 	
-func _on_entendido_pressed() -> void:
+func _on_entendido_pressed() -> void: #Despues de las instrucciones esta el boton de entendido
+#Movemos la camara al puzzle cuando le damos al boton de entendido
 	camera.position.x = 0
 	camera.position.y = 32
 
-
+#Funcion crear celda para los botones
 func crear_celdas():
-	for fila in MATRIZ:
-		for numero in fila:
-			var boton = Button.new()
-			boton.text = str(numero)
-			boton.toggle_mode = true  # permite ON/OFF
-			grid.add_child(boton)
+	for fila in MATRIZ: #Por cada fila en la matriz de numeros
+		for numero in fila: #Y por cada numero en la fila creamos
+			var boton = Button.new() #Un nuevo boton
+			boton.text = str(numero) #Le vamos a dar de texto al boton el numero que se le asigna en la matriz
+			boton.toggle_mode = true  #Hacemos un toggle para que el usuario pueda de/seleccionar un boton
+			grid.add_child(boton) #Agregamos el boton al grid
 			
+			#Cuando el boton esta presionado
 			boton.toggled.connect(func(pressed: bool):
 				if pressed:
-					boton.modulate = Color(0.6, 0.6, 0.6) # más oscuro al presionar
+					boton.modulate = Color(0.4, 0.4, 0.4) #Le asignamos un color que sea visible
 				else:
-					boton.modulate = Color(1, 1, 1) # normal al soltar
+					boton.modulate = Color(1, 1, 1) #Es blanco al no estar presionado
 			)
 			
-			botones.append({"boton": boton, "numero": numero})
+			botones.append({"boton": boton, "numero": numero}) #Agregamos el boton al diccionario de botones
 
-func _on_check_pressed():
-	var gano = true  # asumimos que gana, hasta encontrar un error
+func _on_check_pressed(): #Si se presiona el boton de check
+	var gano = true  #Asumimos que gana, hasta encontrar un error
 
-	for item in botones:
+	for item in botones: #Recorremos la lista de botones a ver cuales estan seleccionados
 		var boton = item["boton"]
 		var numero = item["numero"]
 		var seleccionado = boton.button_pressed
 
-		if es_primo(numero) and seleccionado:
-			boton.modulate = Color(0, 1, 0)  # Verde si acertó
+		if es_primo(numero) and seleccionado: #Si es un numero primo y esta seleccionado
+			boton.modulate = Color(0, 1, 0)  #Pintamos el boton de verde
 			
-		elif not es_primo(numero) and seleccionado:
-			boton.modulate = Color(1, 0, 0)  # Rojo si se equivocó
+		elif not es_primo(numero) and seleccionado: #Si no es un numero primo y esta seleccionado
+			boton.modulate = Color(1, 0, 0)  #Pintamos el boton de rojo
 			gano = false  # error → pierde
-		elif es_primo(numero) and not seleccionado:
-			boton.modulate = Color(1, 1, 0)  # Amarillo si olvidó marcar
-			gano = false  # faltó marcar → pierde
+		elif es_primo(numero) and not seleccionado: #Si es un numero primo y no esta seleccionado
+			boton.modulate = Color(1, 1, 0)  #Pintamos el boton de amarillo
+			gano = false  #Si faltó marcar tambien pierde
 		else:
-			boton.modulate = Color(1, 1, 1)  # Blanco normal
+			boton.modulate = Color(1, 1, 1)  #Si no es primo y no se marca, el boton se mantiene normal
 
 	# Al final, si no hubo errores ni olvidos
 	if gano:
-		var tween = get_tree().create_tween() #Inicilizamos una animacion para mover al raton a la ronda 3 
-		tween.tween_property(camera, "position:x", 1146, 2.0)
-		finish.start()
+		var tween = get_tree().create_tween() #Inicilizamos una animacion para mostrar el puntaje
+		tween.tween_property(camera, "position:x", 1146, 2.0) #Posicion del puntaje
+		finish.start() #Iniciamos el temporizador para acabara el juego
 
-func es_primo(n: int) -> bool:
-	if n < 2:
-		return false
-	if n == 2:
-		return true
-	if n % 2 == 0:
-		return false
-	var i = 3
-	while i * i <= n:
-		if n % i == 0:
-			return false
-		i += 2
-	return true
+func es_primo(n: int) -> bool: #Funcion para revisar si un numero es primo o no
+	if n < 2: #Es menor que dos?
+		return false #No es primo
+	if n == 2: #Es igual a dos?
+		return true #Si es primo
+	if n % 2 == 0: #Pares mayores de 2
+		return false #No es primo
+	var i = 3 #Creamos una variable n que es el divisor candidato, iniciamos por 3 ya que ya descartamos 2 y numeros menores
+	while i * i <= n: #Creamos un bucle para cuando i es menor que la raiz cuadrada de n
+		if n % i == 0: #Comprobamos si n es divisible por i y es exacto
+			return false #Si es exacto no es un numero primo
+		i += 2 #Hacemos el salto de 2 para evitar los numeros pares
+	return true #Si no da un numero exacto es un numero primo
 
-func _on_finish_timeout() -> void:
-	get_tree().change_scene_to_file("res://Assets/Scenes/world.tscn")
-	GameManager.add_score()
+func _on_finish_timeout() -> void: #Cuando el temporizador acaba
+	get_tree().change_scene_to_file("res://Assets/Scenes/world.tscn") #Cambiamos de escena
+	GameManager.add_score() #Añadimos 500 puntos
+	GameManager.add_score() #Añadimos 500 puntos
