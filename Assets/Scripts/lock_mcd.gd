@@ -5,6 +5,8 @@ extends Area2D
 @onready var incorrect_key_mcd: Area2D = $"../Incorrect_KeyMCD"
 @onready var incorrect_key_mcd_2: Area2D = $"../Incorrect_KeyMCD2"
 @onready var max: Label = $"../Max"
+@onready var end: Timer = $"../../Ending/End"
+@onready var score: Timer = $"../../Ending/Score"
 
 var num1:int = 0
 var num2:int = 0
@@ -26,6 +28,9 @@ func check_key(key:Area2D) -> bool:
 	print("🔑 Recibí una llave:", key.name)
 	if key.has_method("get_value") and key.get_value() == correct_mcd:
 		max.text = "✅ ¡Ganaste! El candado se abrió con el MCD"
+		GameManager.add_score()
+		score.start()
+		end.start()
 		queue_free()
 		return true
 	max.text = "❌ Llave incorrecta"

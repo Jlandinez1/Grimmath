@@ -27,6 +27,7 @@ func check_key(key:Area2D) -> bool:
 	print("🔑 Recibí una llave:", key.name)
 	if key.has_method("get_value") and key.get_value() == correct_mcm:
 		min.text = "✅ ¡Ganaste! El candado se abrió con el MCM"
+		GameManager.add_score()
 		next_level.start()
 		queue_free()
 		return true

@@ -37,3 +37,6 @@ func _on_fracciones_pressed() -> void:
 
 func _on_numeros_primos_pressed() -> void:
 	get_tree().change_scene_to_file("res://Assets/Scenes/numeros_primos.tscn")
+
+func _on_mcm_y_mcd_pressed() -> void:
+	get_tree().change_scene_to_file("res://Assets/Scenes/mcm_mcd.tscn")

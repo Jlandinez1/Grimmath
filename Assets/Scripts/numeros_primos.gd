@@ -47,6 +47,14 @@ func crear_celdas():
 			boton.text = str(numero)
 			boton.toggle_mode = true  # permite ON/OFF
 			grid.add_child(boton)
+			
+			boton.toggled.connect(func(pressed: bool):
+				if pressed:
+					boton.modulate = Color(0.6, 0.6, 0.6) # más oscuro al presionar
+				else:
+					boton.modulate = Color(1, 1, 1) # normal al soltar
+			)
+			
 			botones.append({"boton": boton, "numero": numero})
 
 func _on_check_pressed():

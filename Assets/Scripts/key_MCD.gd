@@ -13,6 +13,7 @@ func set_value(v:int) -> void:
 	
 func set_start_position(p:Vector2) -> void: 
 	start_position = p 
+	pass
 		
 func get_value() -> int: 
 	return value 

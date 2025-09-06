@@ -1,8 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://dkplnkl5iljq8"]
+[gd_scene load_steps=8 format=3 uid="uid://dkplnkl5iljq8"]
 
 [ext_resource type="Texture2D" uid="uid://bgpxv6uhvh2ha" path="res://Assets/Sprites/NPC/No1.png" id="1_1trsa"]
 [ext_resource type="Script" uid="uid://bopn5dh3i2t7e" path="res://Assets/Scripts/PlayNPC.gd" id="1_8jy8e"]
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_sdjbr"]
+[ext_resource type="Texture2D" uid="uid://doa2oylsm1brh" path="res://Assets/Sprites/NumerosPrimos/Icon Numeros_Primos.png" id="5_8jy8e"]
+[ext_resource type="Texture2D" uid="uid://crdpme7h6j7w0" path="res://Assets/Sprites/MCM y MCD/Icon MCM_MCD.png" id="5_nocoe"]
 [ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="6_a8eiv"]
 [ext_resource type="Texture2D" uid="uid://iqxs2fjos27h" path="res://Assets/Sprites/Puzzle1/Icon-Fractions.png" id="7_gghe1"]
 
@@ -29,25 +31,35 @@ para jugar"
 
 [node name="Control" type="Control" parent="CanvasLayer"]
 layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ColorRect2" type="ColorRect" parent="CanvasLayer/Control"]
 clip_contents = true
-layout_mode = 0
-offset_left = 242.0
-offset_top = 148.0
-offset_right = 982.0
-offset_bottom = 148.0
-color = Color(0.258824, 0.258824, 0.258824, 0.505882)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.258824, 0.258824, 0.258824, 0.690196)
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer/Control"]
-layout_mode = 0
-offset_left = 242.0
-offset_top = 148.0
-offset_right = 982.0
-offset_bottom = 490.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -370.0
+offset_top = -253.5
+offset_right = 370.0
+offset_bottom = 253.5
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="Operaciones Basicas" type="Button" parent="CanvasLayer/Control/VBoxContainer2"]
 layout_mode = 2
@@ -61,6 +73,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("6_a8eiv")
 theme_override_font_sizes/font_size = 32
 text = "Numeros Primos"
+icon = ExtResource("5_8jy8e")
 
 [node name="Potenciacion" type="Button" parent="CanvasLayer/Control/VBoxContainer2"]
 layout_mode = 2
@@ -73,6 +86,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("6_a8eiv")
 theme_override_font_sizes/font_size = 32
 text = "MCM y MCD"
+icon = ExtResource("5_nocoe")
 
 [node name="Fracciones" type="Button" parent="CanvasLayer/Control/VBoxContainer2"]
 layout_mode = 2
@@ -84,4 +98,5 @@ icon = ExtResource("7_gghe1")
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer2/Numeros Primos" to="." method="_on_numeros_primos_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer2/MCM y MCD" to="." method="_on_mcm_y_mcd_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer2/Fracciones" to="." method="_on_fracciones_pressed"]
