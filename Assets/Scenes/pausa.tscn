@@ -17,14 +17,18 @@ size_flags_vertical = 4
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
 layout_mode = 1
-anchors_preset = 14
+anchors_preset = 8
+anchor_left = 0.5
 anchor_top = 0.5
-anchor_right = 1.0
+anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = -50.5
-offset_bottom = 50.5
+offset_left = -228.0
+offset_top = -61.0
+offset_right = 228.0
+offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
 
 [node name="Resume" type="Button" parent="Panel/VBoxContainer"]
 layout_mode = 2
@@ -34,12 +38,45 @@ theme_override_fonts/font = ExtResource("2_ygyo2")
 theme_override_font_sizes/font_size = 30
 text = "Reanudar"
 
-[node name="Restart" type="Button" parent="Panel/VBoxContainer"]
+[node name="ColorRect" type="ColorRect" parent="Panel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+color = Color(0.122252, 0.122252, 0.122252, 1)
+
+[node name="Label" type="Label" parent="Panel/VBoxContainer/ColorRect"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 6.0
+offset_right = 338.0
+offset_bottom = 38.0
+theme_override_fonts/font = ExtResource("2_ygyo2")
+theme_override_font_sizes/font_size = 32
+text = "Volumen"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Volume" type="HSlider" parent="Panel/VBoxContainer/ColorRect"]
+layout_mode = 0
+offset_left = 31.0
+offset_top = 56.0
+offset_right = 433.0
+offset_bottom = 72.0
+min_value = -40.0
+max_value = 0.0
+
+[node name="OptionButton" type="OptionButton" parent="Panel/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("2_ygyo2")
 theme_override_font_sizes/font_size = 30
-text = "Reiniciar"
+alignment = 1
+selected = 0
+item_count = 2
+popup/item_0/text = "Ventana"
+popup/item_0/id = 0
+popup/item_1/text = "Pantalla Completa"
+popup/item_1/id = 1
 
 [node name="Quit" type="Button" parent="Panel/VBoxContainer"]
 layout_mode = 2
@@ -47,8 +84,9 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("2_ygyo2")
 theme_override_font_sizes/font_size = 30
-text = "    Salir    "
+text = "Menu Principal"
 
 [connection signal="pressed" from="Panel/VBoxContainer/Resume" to="." method="_on_resume_pressed"]
-[connection signal="pressed" from="Panel/VBoxContainer/Restart" to="." method="_on_restart_pressed"]
+[connection signal="value_changed" from="Panel/VBoxContainer/ColorRect/Volume" to="." method="_on_volume_value_changed"]
+[connection signal="item_selected" from="Panel/VBoxContainer/OptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="Panel/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

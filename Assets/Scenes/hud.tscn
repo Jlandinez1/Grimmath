@@ -37,3 +37,21 @@ theme_override_fonts/font = ExtResource("2_th0pt")
 theme_override_font_sizes/font_size = 16
 text = "0"
 vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+offset_left = 918.0
+offset_top = 11.0
+offset_right = 1010.0
+offset_bottom = 27.0
+theme_override_fonts/font = ExtResource("2_th0pt")
+theme_override_font_sizes/font_size = 16
+text = "SCORE:"
+
+[node name="Contador_Score" type="Label" parent="."]
+offset_left = 1014.0
+offset_top = 11.0
+offset_right = 1143.0
+offset_bottom = 27.0
+theme_override_fonts/font = ExtResource("2_th0pt")
+theme_override_font_sizes/font_size = 16
+text = "0"

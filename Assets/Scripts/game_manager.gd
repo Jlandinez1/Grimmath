@@ -8,10 +8,12 @@ var cfg = ConfigFile.new() #Inicializando el archivo de guardado
 
 
 signal coins_actualizada(coins_actual:int) #La señal de las monedas para el HUD
+signal score_actualizado(score_actual:int)
 
 func _ready():
 	_cargar_progreso() #Cargamos el progreso guardado
 	coins_actualizada.emit(coins)  # para actualizar HUD al iniciar
+	score_actualizado.emit(score)
 
 #Llamamos desde la moneda
 func add_coin(id_moneda: String): 
@@ -25,6 +27,7 @@ func add_coin(id_moneda: String):
 
 func add_score(): #Puntaje para los minijuegos
 	score += 500 #Cada vez que se usa add_score se añaden 500 puntos
+	score_actualizado.emit(score)
 	_guardar_progreso() #Guardamos el progreso al archivo
 	
 # --------------------------

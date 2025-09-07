@@ -1,0 +1,105 @@
+[gd_scene load_steps=12 format=3 uid="uid://dye6jgrga83vj"]
+
+[ext_resource type="Script" uid="uid://dagm58iwavmj6" path="res://Assets/Scripts/hud_minijuegos.gd" id="1_dtj47"]
+[ext_resource type="Texture2D" uid="uid://dbjavcgmlfrtk" path="res://Assets/Sprites/TileMap/HealthUI.png" id="1_mhhs8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dtj47"]
+atlas = ExtResource("1_mhhs8")
+region = Rect2(0, 0, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvl1k"]
+atlas = ExtResource("1_mhhs8")
+region = Rect2(0, 44, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gvk1b"]
+atlas = ExtResource("1_mhhs8")
+region = Rect2(0, 55, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y26ts"]
+atlas = ExtResource("1_mhhs8")
+region = Rect2(0, 66, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qd3dp"]
+atlas = ExtResource("1_mhhs8")
+region = Rect2(11, 33, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h128g"]
+atlas = ExtResource("1_mhhs8")
+region = Rect2(11, 44, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nsncd"]
+atlas = ExtResource("1_mhhs8")
+region = Rect2(22, 11, 11, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4gri7"]
+atlas = ExtResource("1_mhhs8")
+region = Rect2(22, 22, 11, 11)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hvl1k"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dtj47")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hvl1k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gvk1b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y26ts")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qd3dp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h128g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nsncd")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4gri7")
+}],
+"loop": false,
+"name": &"lose",
+"speed": 8.0
+}]
+
+[node name="HUD Minijuegos" type="CanvasLayer"]
+script = ExtResource("1_dtj47")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="TextureRect" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Heart1" type="AnimatedSprite2D" parent="HBoxContainer/TextureRect"]
+position = Vector2(1061.25, 30.75)
+scale = Vector2(2.77273, 2.5)
+sprite_frames = SubResource("SpriteFrames_hvl1k")
+
+[node name="TextureRect2" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Heart2" type="AnimatedSprite2D" parent="HBoxContainer/TextureRect2"]
+position = Vector2(1085.25, 30.75)
+scale = Vector2(2.77273, 2.5)
+sprite_frames = SubResource("SpriteFrames_hvl1k")
+
+[node name="TextureRect3" type="TextureRect" parent="HBoxContainer"]
+layout_mode = 2
+
+[node name="Heart3" type="AnimatedSprite2D" parent="HBoxContainer/TextureRect3"]
+position = Vector2(1111.25, 30.75)
+scale = Vector2(2.77273, 2.5)
+sprite_frames = SubResource("SpriteFrames_hvl1k")
+animation = &"lose"

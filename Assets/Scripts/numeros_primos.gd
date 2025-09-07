@@ -3,6 +3,7 @@ extends Node2D
 #Vamos a crear constantes para filas y columnas ya que estas no varian
 const FILAS = 13 #Horizontales
 const COLUMNAS = 15 #Verticales
+@onready var life: CanvasLayer = $"HUD Minijuegos"
 
 #Creamos la matriz fija, que tenga la misma cantidad de filas y columnas para que cuando se imprima no se desfigure
 const MATRIZ = [
@@ -26,6 +27,7 @@ const MATRIZ = [
 @onready var check_button: Button = $BAT/Check
 @onready var camera: Camera2D = $Camera2D
 @onready var finish: Timer = $Puntaje/Finish
+@onready var mercy: Timer = $Mercy
 
 
 # Guardamos los botones que se crean junto a su numero
@@ -64,6 +66,7 @@ func crear_celdas():
 
 func _on_check_pressed(): #Si se presiona el boton de check
 	var gano = true  #Asumimos que gana, hasta encontrar un error
+	life.take_damage()
 
 	for item in botones: #Recorremos la lista de botones a ver cuales estan seleccionados
 		var boton = item["boton"]
@@ -75,18 +78,29 @@ func _on_check_pressed(): #Si se presiona el boton de check
 			
 		elif not es_primo(numero) and seleccionado: #Si no es un numero primo y esta seleccionado
 			boton.modulate = Color(1, 0, 0)  #Pintamos el boton de rojo
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			mercy.start()
 			gano = false  # error → pierde
+			
 		elif es_primo(numero) and not seleccionado: #Si es un numero primo y no esta seleccionado
 			boton.modulate = Color(1, 1, 0)  #Pintamos el boton de amarillo
+			Input.set_mouse_mode(Input.MOUSE_MODE_CAPTURED)
+			mercy.start()
 			gano = false  #Si faltó marcar tambien pierde
 		else:
 			boton.modulate = Color(1, 1, 1)  #Si no es primo y no se marca, el boton se mantiene normal
 
-	# Al final, si no hubo errores ni olvidos
-	if gano:
+	if life.health == 0 && gano == false:
+		camera.position.x = 2620
+		camera.position.y = 120
+		finish.start()
+	elif life.health >= 0 && gano == true:
 		var tween = get_tree().create_tween() #Inicilizamos una animacion para mostrar el puntaje
 		tween.tween_property(camera, "position:x", 1146, 2.0) #Posicion del puntaje
+		GameManager.add_score() #Añadimos 500 puntos
+		GameManager.add_score() #Añadimos 500 puntos
 		finish.start() #Iniciamos el temporizador para acabara el juego
+
 
 func es_primo(n: int) -> bool: #Funcion para revisar si un numero es primo o no
 	if n < 2: #Es menor que dos?
@@ -104,5 +118,13 @@ func es_primo(n: int) -> bool: #Funcion para revisar si un numero es primo o no
 
 func _on_finish_timeout() -> void: #Cuando el temporizador acaba
 	get_tree().change_scene_to_file("res://Assets/Scenes/world.tscn") #Cambiamos de escena
-	GameManager.add_score() #Añadimos 500 puntos
-	GameManager.add_score() #Añadimos 500 puntos
+
+
+func _on_mercy_timeout() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	# Resetear los botones incorrectos y olvidados
+	for item in botones:
+		var boton = item["boton"]
+		if boton.modulate == Color(1, 0, 0) or boton.modulate == Color(1, 1, 0):
+			boton.modulate = Color(1, 1, 1)  # Vuelve a blanco
+			boton.button_pressed = false     # Lo desmarcamos también
