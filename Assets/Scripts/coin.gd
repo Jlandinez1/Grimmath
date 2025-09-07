@@ -3,21 +3,11 @@ extends Area2D
 @export var id_moneda: String = "moneda_1"
 
 func _ready() -> void:
-	# Revisar si esta moneda ya fue recogida
-	var cfg = ConfigFile.new()
-	if cfg.load("user://savegame.cfg") == OK:
-		if cfg.get_value("monedas", id_moneda, false):
-			queue_free()  # ya recogida → no aparece
+	#Si la moneda ya está en el registro de GameManager, la elimina
+	if GameManager.monedas_recogidas.get(id_moneda, false): #La buscamos por el id
+		queue_free() #La elimina de escena
 
 func _on_body_entered(body: Node) -> void:
-	if body.name == "Player":
-		# Avisar al GameManager
-		GameManager.add_coin()
-		
-		# Guardar que esta moneda ya fue recogida
-		var cfg = ConfigFile.new()
-		cfg.load("user://savegame.cfg")
-		cfg.set_value("monedas", id_moneda, true)
-		cfg.save("user://savegame.cfg")
-
-		queue_free()
+	if body.name == "Player":  #Si el cuerpo que entra a la moneda es el jugador
+		GameManager.add_coin(id_moneda) #Llamamos al game manager para añadir una moneda
+		queue_free() #La eliminamos de escena

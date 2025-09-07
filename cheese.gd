@@ -4,6 +4,8 @@ extends Node2D
 var ratones = randi_range(2, 8) #Se le asigna un numero aleatorio Entre 2 y 8 ratones
 var ratones2 = (randi_range(2, 8) * 2) #Se le asigna un numero aleatorio Entre 4 y 16 ratones
 var ratones3 = (randi_range(2, 8) * 2) #Se le asigna un numero aleatorio Entre 4 y 16 ratones
+var ratas = int(ratones3)/2 #Hayamos la cantidad de ratones y la dividimos entre dos
+
 @onready var camera: Camera2D = $"Puzzle 1/Mouse/Camera2D"
 @onready var queso: Sprite2D = $"Puzzle 1/Queso"
 @onready var mouse: AnimatedSprite2D = $"Puzzle 1/Mouse"
@@ -30,18 +32,17 @@ func _ready():
 #Cuando inicia da las instrucciones entonces la camara aparece en otra posicion
 	camera.position.x = -213.5
 	camera.position.y = -7.0
+	
 #Se le da una posicion al raton al inicio
 	mouse.position.x = -259
 	mouse.position.y = 3
 
 func _on_iniciar_pressed() -> void:
-	iniciar_nivel() #LLama el metodo iniar_nivel
-
-func iniciar_nivel(): #Inicio de nivel
-#Puzzle 1
+	#Puzzle 1
 	#Nos da el label donde esta la operacion a hacer
 	#Cuando decimos %d le estamos asignando "ratones"
-	label_1.text = "Hay %d ratones. ¿Qué fracción de queso le toca a cada uno?" % ratones
+	label_1.text = "Hay %d ratones y un queso partido %d pedazos. 
+	¿Qué fracción de queso le toca a cada uno?" % [ratones, ratones]
 	line_edit_1.text = ""  #Limpia la entrada
 	button_1.text = "Enviar Respuesta" #Hacemos que el boton diga Enviar Respuesta
 	mouse.play("idle") #Le damos al raton la animacion de reposo
@@ -59,16 +60,16 @@ func iniciar_nivel(): #Inicio de nivel
 #Puzzle 2
 	#Nos da el label donde esta la operacion a hacer
 	#Cuando decimos %d le estamos asignando "ratones"
-	label_2.text = "Hay %d ratones. ¿Qué fracción de queso le toca a
-	cada uno si cada uno recibe 2 trozos?" % ratones2
+	label_2.text = "Hay %d ratones y tengo un queso dividido en %d pedazos 
+	¿Qué fracción de queso le toca a cada uno si cada uno recibe 2 trozos?" % [ratones2, ratones2]
 	line_edit_2.text = ""  #Limpia la entrada
 	button_2.text = "Enviar Respuesta" #Hacemos que el boton diga Enviar Respuesta
 
 #Puzzle 3
 	#Nos da el label donde esta la operacion a hacer
 	#Cuando decimos %d le estamos asignando "ratones"
-	label_3.text = "Hay %d ratones. ¿Qué fracción de queso *SIMPLIFICADA* le toca a
-	cada uno si cada uno recibe 2 trozos?" % ratones2
+	label_3.text = "Hay %d ratones y tengo un queso dividido en %d pedazos
+	¿Qué fracción de queso *SIMPLIFICADA* le toca a cada uno si cada uno recibe 2 trozos?" % [ratas]
 	line_edit_3.text = ""  # limpia la entrada
 	button_3.text = "Enviar Respuesta" #Hacemos que el boton diga Enviar Respuesta
 
@@ -96,6 +97,9 @@ func _on_button_pressed(): #Boton de la primera ronda
 		var tween = get_tree().create_tween() #Inicializamos un tween que es como una animacion
 		#Lo que hace la animacion es mover al raton a 541 en x por 2 segundos
 		tween.tween_property(mouse, "position:x", 541, 2.0)
+		tween.set_parallel()
+		tween.tween_property(camera, "position:x", 118, 2.0)  # 2 segundos de duración #Despues de la explicacion
+
 		idle.start() #Iniciamos el temporizador que dura 2 segundos
 		return
 	
@@ -172,9 +176,6 @@ func mcd(a: int, b: int) -> int: #Funcion minimo comun multiplo
 func _on_button_3_pressed() -> void:
 #Asignamos a respuesta lo que el jugador escribió en el cuadro de texto eliminando espacios del inicio o final.
 	var respuesta3 = line_edit_3.text.strip_edges()
-
-	# calculamos cuántas "ratas" (1 trozo por ratón en este nivel)
-	var ratas = int(ratones3) / 2 #Hayamos la cantidad de ratones y la dividimos entre dos
 	var fraccion_correcta3 = "1/" + str(ratas) #Asignamos el resultado de la operacion
 
 	if button_3.text == "Reintentar": #Si el boton dice reintentar reinicia el nivel
@@ -192,31 +193,9 @@ func _on_button_3_pressed() -> void:
 		finish.start()
 		return
 	
-	# validación formato a/b
-	var partes = respuesta3.split("/") #Dividimos partes en un vector para separar numerador y denominador
-	#Si no hay dos partes o si algun numero no es valido manda un mensaje de error
-	if partes.size() != 2 or not partes[0].is_valid_int() or not partes[1].is_valid_int():
-		label_3.text = "Formato inválido. Usa a/b (ej: 1/3)."
-		mouse.play("die") #Muestra la animacion de muerte del raton
-		button_3.text = "Reintentar" #Cambia el texto del boton para que diga reintentar
-		return
-	
-	var num = partes[0].to_int() #Inicializamos variables para que sea numerador
-	var den = partes[1].to_int() #Inicializamos variables para que sea denominador
-	if den == 0: #Si el denominador es 0
-		label_3.text = "El denominador no puede ser 0." #Cambiamos el labol
-		mouse.play("die") #Muestra la animacion de muerte del raton
-		button_3.text = "Reintentar" #Cambiamos el texto del boton a reintentar
-		return
-	
-	# simplificamos ambas fracciones y comparamos
-	#Verificamos la opcion correcta para que el numerador sea 1 y el denominador sea el numero de ratones/2
-	var correcta = simplificar_fraccion(1, ratas)
-	var usuario = simplificar_fraccion(num, den)
-	
-	if usuario[0] == correcta[0] and usuario[1] == correcta[1]: #Si es correcto
+	if respuesta3 == fraccion_correcta3: #Si es correcto
 		#Cambiamos el texto del label
-		label_3.text = "¡Correcto! Cada ratón recibe " + str(correcta[0]) + "/" + str(correcta[1]) + " 🐭🧀"
+		label_3.text = "¡Correcto! Cada ratón recibe " + fraccion_correcta3
 		queso.position = Vector2(2251, -2) #Cambiamos la posicion del queso
 		mouse.play("eat") #Cambiamos la animacion del raton a comer
 		button_3.text = "Finalizar" #El texto del boton cambia a finalizar
