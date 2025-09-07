@@ -1,16 +1,10 @@
-[gd_scene load_steps=10 format=3 uid="uid://1ypvpkqgl51d"]
+[gd_scene load_steps=8 format=3 uid="uid://1ypvpkqgl51d"]
 
 [ext_resource type="Script" uid="uid://bal3tgmeh0fau" path="res://Assets/Scripts/options.gd" id="1_slpf0"]
 [ext_resource type="Texture2D" uid="uid://brkd3a6yxdwbr" path="res://Assets/Sprites/menu.jpg" id="2_iar2b"]
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_m302m"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r8bh4"]
-bg_color = Color(0.286275, 0.129412, 0.537255, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6rhki"]
-bg_color = Color(0.286275, 0.129412, 0.537255, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8p6hc"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a23yv"]
 bg_color = Color(0.137255, 0.0470588, 0.278431, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xe46e"]
@@ -74,10 +68,10 @@ color = Color(0.137255, 0.0470588, 0.278431, 1)
 
 [node name="Label" type="Label" parent="VBoxContainer/ColorRect"]
 layout_mode = 0
-offset_left = 87.5
-offset_top = 6.5
-offset_right = 283.5
-offset_bottom = 38.5
+offset_left = 136.0
+offset_top = 10.5
+offset_right = 332.0
+offset_bottom = 42.5
 theme_override_fonts/font = ExtResource("3_m302m")
 theme_override_font_sizes/font_size = 32
 text = "Volumen"
@@ -85,23 +79,28 @@ horizontal_alignment = 1
 
 [node name="volume" type="HSlider" parent="VBoxContainer/ColorRect"]
 layout_mode = 2
-offset_left = 11.5
-offset_top = 21.5
-offset_right = 349.5
-offset_bottom = 82.5
+offset_left = 66.0
+offset_top = 25.5
+offset_right = 404.0
+offset_bottom = 86.5
 size_flags_vertical = 3
 min_value = -40.0
 max_value = 0.0
 
-[node name="resolution" type="Button" parent="VBoxContainer"]
+[node name="OptionButton" type="OptionButton" parent="VBoxContainer"]
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme_override_fonts/font = ExtResource("3_m302m")
 theme_override_font_sizes/font_size = 32
-theme_override_styles/hover = SubResource("StyleBoxFlat_r8bh4")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_6rhki")
-theme_override_styles/normal = SubResource("StyleBoxFlat_8p6hc")
-text = "resolucion"
+theme_override_styles/normal = SubResource("StyleBoxFlat_a23yv")
+alignment = 1
+selected = 0
+item_count = 2
+popup/item_0/text = "Ventana"
+popup/item_0/id = 0
+popup/item_1/text = "Pantalla Completa"
+popup/item_1/id = 1
 
 [node name="back" type="Button" parent="VBoxContainer"]
 layout_mode = 2
@@ -114,7 +113,6 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_301yv")
 text = "volver"
 
 [connection signal="value_changed" from="VBoxContainer/ColorRect/volume" to="." method="_on_volume_value_changed"]
-[connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_resolution_pressed"]
-[connection signal="pressed" from="VBoxContainer/resolution" to="." method="_on_settings_pressed"]
+[connection signal="item_selected" from="VBoxContainer/OptionButton" to="." method="_on_option_button_item_selected"]
 [connection signal="pressed" from="VBoxContainer/back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="VBoxContainer/back" to="." method="_on_quit_pressed"]

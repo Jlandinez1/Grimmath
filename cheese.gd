@@ -157,21 +157,6 @@ func _on_entendido_pressed() -> void: #Cuando presionamos el boton entendido
 	var tween = get_tree().create_tween() #Inicilizamos una animacion para mover al raton a la ronda 3 
 	tween.tween_property(mouse, "position:x", 2218, 2.0)  # 2 segundos de duración #Despues de la explicacion
 
-# --- Helpers ---
-#Con la funcion simplificar_fraccion recibimos dos variables
-func simplificar_fraccion(n: int, d: int) -> String: 
-	var g = mcd(n, d) #Calculamos el minimo comun multiplo de ambos numeros
-	var numerador = int(n / g) #Divide el numerador por el minimo comun multiplo
-	var denominador = int(d / g) #Divide el denominador por el minimo comun multiplo
-	return str(numerador) + "/" + str(denominador) #Retorna los numeros en formato "n/d"
-
-func mcd(a: int, b: int) -> int: #Funcion minimo comun multiplo
-	while b != 0: 
-		var temp = b
-		b = a % b
-		a = temp
-	return a
-
 #Puzzle 1.3
 func _on_button_3_pressed() -> void:
 #Asignamos a respuesta lo que el jugador escribió en el cuadro de texto eliminando espacios del inicio o final.

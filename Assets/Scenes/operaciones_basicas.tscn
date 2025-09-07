@@ -1,3 +1,7 @@
-[gd_scene format=3 uid="uid://cin7cfaqsc17h"]
+[gd_scene load_steps=2 format=3 uid="uid://cin7cfaqsc17h"]
+
+[ext_resource type="PackedScene" uid="uid://cxrkrjfba8sfh" path="res://Assets/Scenes/pausa.tscn" id="1_y4joe"]
 
 [node name="Operaciones_Basicas" type="Node2D"]
+
+[node name="PauseMenu" parent="." instance=ExtResource("1_y4joe")]

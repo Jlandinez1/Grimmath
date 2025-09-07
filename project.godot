@@ -19,6 +19,11 @@ config/icon="res://icon.svg"
 
 GameManager="*res://Assets/Scripts/game_manager.gd"
 
+[display]
+
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
+
 [file_customization]
 
 folder_colors={

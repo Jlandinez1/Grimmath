@@ -32,4 +32,4 @@ func _on_restart_pressed() -> void: #Cuando se presiona el boton de reiniciar
 
 func _on_quit_pressed() -> void: #Cuando se presiona el boton de salir
 	get_tree().paused = false #Despausa la escena
-	get_tree().quit() #Se sale del juego
+	get_tree().change_scene_to_file("res://Assets/Scenes/menu.tscn") #Me manda al menu principal
