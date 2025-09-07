@@ -1,8 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://cin7cfaqsc17h"]
+[gd_scene load_steps=9 format=3 uid="uid://cin7cfaqsc17h"]
 
+[ext_resource type="Script" uid="uid://cccui2tx4562h" path="res://Assets/Scripts/operaciones_basicas.gd" id="1_0v661"]
 [ext_resource type="PackedScene" uid="uid://cxrkrjfba8sfh" path="res://Assets/Scenes/pausa.tscn" id="1_y4joe"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="2_uv80q"]
+[ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="3_0xdi4"]
 [ext_resource type="Texture2D" uid="uid://mgejo3brdt16" path="res://Assets/Sprites/TileMap/Baldor.png" id="3_n1skc"]
+[ext_resource type="PackedScene" uid="uid://cbgcd5ep2cysp" path="res://Assets/Scenes/ficha.tscn" id="5_yta3a"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n1skc"]
 texture = ExtResource("2_uv80q")
@@ -138,6 +141,7 @@ texture = ExtResource("2_uv80q")
 sources/0 = SubResource("TileSetAtlasSource_n1skc")
 
 [node name="Operaciones_Basicas" type="Node2D"]
+script = ExtResource("1_0v661")
 
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_0xdi4")
@@ -154,8 +158,12 @@ visible = false
 [node name="Node" type="Node" parent="."]
 
 [node name="Label" type="Label" parent="Node"]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 397.0
+offset_top = 23.0
+offset_right = 754.0
+offset_bottom = 47.0
+theme_override_fonts/font = ExtResource("3_0xdi4")
+theme_override_font_sizes/font_size = 24
 text = "REVELA LA IMAGEN"
 
 [node name="Sprite2D" type="Sprite2D" parent="Node"]
@@ -164,3 +172,9 @@ scale = Vector2(4, 4)
 texture = ExtResource("3_n1skc")
 region_enabled = true
 region_rect = Rect2(81, 80, 111, 112)
+
+[node name="Ficha" parent="Node" instance=ExtResource("5_yta3a")]
+offset_left = 377.0
+offset_top = 125.0
+offset_right = 417.0
+offset_bottom = 165.0
