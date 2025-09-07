@@ -69,7 +69,8 @@ func _on_iniciar_pressed() -> void:
 	#Nos da el label donde esta la operacion a hacer
 	#Cuando decimos %d le estamos asignando "ratones"
 	label_3.text = "Hay %d ratones y tengo un queso dividido en %d pedazos
-	¿Qué fracción de queso *SIMPLIFICADA* le toca a cada uno si cada uno recibe 2 trozos?" % [ratas]
+	¿Qué fracción de queso *SIMPLIFICADA* le toca a cada uno 
+	si cada uno recibe 2 trozos?" % [ratas, ratones3]
 	line_edit_3.text = ""  # limpia la entrada
 	button_3.text = "Enviar Respuesta" #Hacemos que el boton diga Enviar Respuesta
 

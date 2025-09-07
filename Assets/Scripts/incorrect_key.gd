@@ -29,7 +29,7 @@ func _ready() -> void:
 		start_position = global_position
 
 	# Asignar valor aleatorio para que nunca coincida con el MCM
-	var fake_value = randi_range(1, 20)
+	var fake_value = randi_range(1, 100)
 	set_value(fake_value)
 
 func _input_event(viewport, event, shape_idx) -> void:

@@ -7,7 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://cxrkrjfba8sfh" path="res://Assets/Scenes/pausa.tscn" id="5_lxpf0"]
 [ext_resource type="PackedScene" uid="uid://dye6jgrga83vj" path="res://Assets/Scenes/hud_minijuegos.tscn" id="6_asivy"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_v5jgh"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_asivy"]
 texture = ExtResource("1_v5jgh")
 0:0/0 = 0
 1:0/0 = 0
@@ -138,7 +138,7 @@ texture = ExtResource("1_v5jgh")
 3:15/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_asivy"]
-sources/0 = SubResource("TileSetAtlasSource_v5jgh")
+sources/0 = SubResource("TileSetAtlasSource_asivy")
 
 [node name="Numeros Primos" type="Node2D"]
 script = ExtResource("1_asivy")
