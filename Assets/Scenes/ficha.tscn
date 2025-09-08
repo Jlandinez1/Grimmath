@@ -1,12 +1,16 @@
-[gd_scene load_steps=3 format=3 uid="uid://cbgcd5ep2cysp"]
+[gd_scene load_steps=4 format=3 uid="uid://cbgcd5ep2cysp"]
 
 [ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="1_rmrqx"]
-[ext_resource type="Script" uid="uid://yww5yyd2asup" path="res://Assets/Scripts/texture_button.gd" id="1_urerh"]
+[ext_resource type="Script" uid="uid://yww5yyd2asup" path="res://Assets/Scripts/ficha.gd" id="1_urerh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rmrqx"]
+bg_color = Color(0, 0, 0, 1)
 
 [node name="Ficha" type="Button"]
 offset_right = 134.0
 offset_bottom = 110.0
 theme_override_fonts/font = ExtResource("1_rmrqx")
 theme_override_font_sizes/font_size = 18
-text = "REVELAR"
+theme_override_styles/normal = SubResource("StyleBoxFlat_rmrqx")
+text = "?"
 script = ExtResource("1_urerh")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://x55h250lqrwt"
-path="res://.godot/imported/MouseDie.png-8ac9c738b5b7d06f1b3aaf3737425b1b.ctex"
+uid="uid://dcwur8h2x8kko"
+path="res://.godot/imported/Simplificacion.png-bf33966a9af3e19e3dec340b7a2b82f7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Puzzle1/mouse sprites/MouseDie.png"
-dest_files=["res://.godot/imported/MouseDie.png-8ac9c738b5b7d06f1b3aaf3737425b1b.ctex"]
+source_file="res://Assets/Sprites/Fracciones/Simplificacion.png"
+dest_files=["res://.godot/imported/Simplificacion.png-bf33966a9af3e19e3dec340b7a2b82f7.ctex"]
 
 [params]
 

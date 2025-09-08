@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://cidin5cki7gfu" path="res://cheese.gd" id="1_nsbap"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="2_5dmv6"]
-[ext_resource type="Texture2D" uid="uid://dujb47tor0522" path="res://Assets/Sprites/Puzzle1/mouse sprites/Cheese.png" id="2_jump3"]
+[ext_resource type="Texture2D" uid="uid://dujb47tor0522" path="res://Assets/Sprites/Fracciones/mouse sprites/Cheese.png" id="2_jump3"]
 [ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="3_jump3"]
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="4_g4ya1"]
 [ext_resource type="PackedScene" uid="uid://b1oc2pe3mjpsf" path="res://Assets/Scenes/Mouse.tscn" id="6_w8ma2"]
 [ext_resource type="PackedScene" uid="uid://cxrkrjfba8sfh" path="res://Assets/Scenes/pausa.tscn" id="7_4knqj"]
-[ext_resource type="Texture2D" uid="uid://dcwur8h2x8kko" path="res://Assets/Sprites/Puzzle1/Simplificacion.png" id="8_0vmjb"]
+[ext_resource type="Texture2D" uid="uid://dcwur8h2x8kko" path="res://Assets/Sprites/Fracciones/Simplificacion.png" id="8_0vmjb"]
 [ext_resource type="AudioStream" uid="uid://brfpcdddn7d2d" path="res://Assets/Music/Fracciones.mp3" id="10_71jlk"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_71jlk"]

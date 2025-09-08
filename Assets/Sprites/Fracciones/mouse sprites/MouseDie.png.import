@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://sd8f4eyjthav"
-path="res://.godot/imported/ICON.svg-f6f817aba2340a2193a25197c645a66a.ctex"
+uid="uid://x55h250lqrwt"
+path="res://.godot/imported/MouseDie.png-23724b0a80811e897523a796e9d3331d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://ICON.svg"
-dest_files=["res://.godot/imported/ICON.svg-f6f817aba2340a2193a25197c645a66a.ctex"]
+source_file="res://Assets/Sprites/Fracciones/mouse sprites/MouseDie.png"
+dest_files=["res://.godot/imported/MouseDie.png-23724b0a80811e897523a796e9d3331d.ctex"]
 
 [params]
 
@@ -32,6 +32,3 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
-svg/scale=1.0
-editor/scale_with_editor_scale=false
-editor/convert_colors_with_editor_theme=false

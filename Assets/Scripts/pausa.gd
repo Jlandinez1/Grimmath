@@ -2,7 +2,6 @@ extends CanvasLayer
 
 @onready var panel = $Panel
 @onready var resume_button = $Panel/VBoxContainer/Resume
-@onready var restart_button = $Panel/VBoxContainer/Restart
 @onready var quit_button = $Panel/VBoxContainer/Quit
 
 func volume (bus_index, value): #Funcion para el volumen

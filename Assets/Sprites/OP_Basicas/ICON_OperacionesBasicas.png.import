@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dujb47tor0522"
-path="res://.godot/imported/Cheese.png-e50cab3aeb06a0032b3fb18e7ee17f60.ctex"
+uid="uid://b4p0pln8u3oq2"
+path="res://.godot/imported/ICON_OperacionesBasicas.png-2416da46614c349228c5264ef1b60c42.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Puzzle1/mouse sprites/Cheese.png"
-dest_files=["res://.godot/imported/Cheese.png-e50cab3aeb06a0032b3fb18e7ee17f60.ctex"]
+source_file="res://Assets/Sprites/OP_Basicas/ICON_OperacionesBasicas.png"
+dest_files=["res://.godot/imported/ICON_OperacionesBasicas.png-2416da46614c349228c5264ef1b60c42.ctex"]
 
 [params]
 

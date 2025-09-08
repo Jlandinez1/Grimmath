@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://0usf5bw634bx"
-path="res://.godot/imported/boceto puzzle 2.png-d22fb42ab3361a4412f285a6e5dec41c.ctex"
+uid="uid://bpxhktf3pwwqh"
+path="res://.godot/imported/MouseEat.png-414a484fa24d05548bd4a43adf90e013.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Puzzle2/boceto puzzle 2.png"
-dest_files=["res://.godot/imported/boceto puzzle 2.png-d22fb42ab3361a4412f285a6e5dec41c.ctex"]
+source_file="res://Assets/Sprites/Fracciones/mouse sprites/MouseEat.png"
+dest_files=["res://.godot/imported/MouseEat.png-414a484fa24d05548bd4a43adf90e013.ctex"]
 
 [params]
 

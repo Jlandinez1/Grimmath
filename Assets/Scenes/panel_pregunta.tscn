@@ -1,0 +1,67 @@
+[gd_scene load_steps=5 format=3 uid="uid://yk8jith1j7jm"]
+
+[ext_resource type="Script" uid="uid://cj4yt7131l6fm" path="res://Assets/Scripts/panel_pregunta.gd" id="1_flth4"]
+[ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="2_pxndg"]
+[ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="3_6igea"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pxndg"]
+bg_color = Color(0.197937, 0.197937, 0.197937, 1)
+
+[node name="Panel_Pregunta" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.5
+offset_top = -109.0
+offset_right = 168.5
+offset_bottom = 109.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_flth4")
+
+[node name="a" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="Panel" parent="a"]
+offset_left = 323.0
+offset_top = 148.0
+offset_right = 799.0
+offset_bottom = 427.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_pxndg")
+
+[node name="Label" type="Label" parent="a/Panel"]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 37.0
+offset_right = 410.0
+offset_bottom = 108.0
+
+[node name="LineEdit" type="LineEdit" parent="a/Panel"]
+layout_mode = 0
+offset_left = 108.0
+offset_top = 122.0
+offset_right = 390.0
+offset_bottom = 166.0
+theme_override_fonts/font = ExtResource("2_pxndg")
+
+[node name="Button" type="Button" parent="a/Panel"]
+layout_mode = 0
+offset_left = 171.0
+offset_top = 178.0
+offset_right = 315.0
+offset_bottom = 217.0
+theme_override_fonts/font = ExtResource("3_6igea")
+text = "VERIFICAR"
+
+[node name="Button2" type="Button" parent="a/Panel"]
+layout_mode = 0
+offset_left = 191.0
+offset_top = 228.0
+offset_right = 295.0
+offset_bottom = 252.0
+theme_override_fonts/font = ExtResource("3_6igea")
+text = "CERRAR"
+
+[connection signal="pressed" from="a/Panel/Button2" to="." method="_on_button_2_pressed"]

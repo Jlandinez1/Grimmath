@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d0wq86mw0h57l"
-path="res://.godot/imported/MouseRun.png-8c89bbd45cc3bc5541d999ec9920b4e6.ctex"
+uid="uid://bcl64e5awjeij"
+path="res://.godot/imported/MouseIdle.png-f3239444c9e3e0d2bc8df073fdc40cc3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Puzzle1/mouse sprites/MouseRun.png"
-dest_files=["res://.godot/imported/MouseRun.png-8c89bbd45cc3bc5541d999ec9920b4e6.ctex"]
+source_file="res://Assets/Sprites/Fracciones/mouse sprites/MouseIdle.png"
+dest_files=["res://.godot/imported/MouseIdle.png-f3239444c9e3e0d2bc8df073fdc40cc3.ctex"]
 
 [params]
 

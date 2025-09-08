@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://iqxs2fjos27h"
-path="res://.godot/imported/Icon-Fractions.png-ce603c44734095c1e1297eb187ad980d.ctex"
+uid="uid://d0wq86mw0h57l"
+path="res://.godot/imported/MouseRun.png-ffaaf4a0f291984d56af62af2556855c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Puzzle1/Icon-Fractions.png"
-dest_files=["res://.godot/imported/Icon-Fractions.png-ce603c44734095c1e1297eb187ad980d.ctex"]
+source_file="res://Assets/Sprites/Fracciones/mouse sprites/MouseRun.png"
+dest_files=["res://.godot/imported/MouseRun.png-ffaaf4a0f291984d56af62af2556855c.ctex"]
 
 [params]
 

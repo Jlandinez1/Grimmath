@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dcwur8h2x8kko"
-path="res://.godot/imported/Simplificacion.png-cfcfe5a15619758c7218e76bb819ac93.ctex"
+uid="uid://iqxs2fjos27h"
+path="res://.godot/imported/Icon-Fractions.png-0b79c3b064aaefc61bade0efdb6b6973.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Puzzle1/Simplificacion.png"
-dest_files=["res://.godot/imported/Simplificacion.png-cfcfe5a15619758c7218e76bb819ac93.ctex"]
+source_file="res://Assets/Sprites/Fracciones/Icon-Fractions.png"
+dest_files=["res://.godot/imported/Icon-Fractions.png-0b79c3b064aaefc61bade0efdb6b6973.ctex"]
 
 [params]
 

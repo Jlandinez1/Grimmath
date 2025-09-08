@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bcl64e5awjeij"
-path="res://.godot/imported/MouseIdle.png-da3f9a8b552918f60e480eaf82f15c23.ctex"
+uid="uid://0usf5bw634bx"
+path="res://.godot/imported/boceto puzzle 2.png-388fd23bc84cfd8835124729d6a9a251.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Puzzle1/mouse sprites/MouseIdle.png"
-dest_files=["res://.godot/imported/MouseIdle.png-da3f9a8b552918f60e480eaf82f15c23.ctex"]
+source_file="res://Assets/Sprites/OP_Basicas/boceto puzzle 2.png"
+dest_files=["res://.godot/imported/boceto puzzle 2.png-388fd23bc84cfd8835124729d6a9a251.ctex"]
 
 [params]
 
