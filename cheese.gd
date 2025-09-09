@@ -159,6 +159,8 @@ func _on_button_2_pressed() -> void: #Boton de la segunda Ronda
 func _on_entendido_pressed() -> void: #Cuando presionamos el boton entendido
 	var tween = get_tree().create_tween() #Inicilizamos una animacion para mover al raton a la ronda 3 
 	tween.tween_property(mouse, "position:x", 2218, 2.0)  # 2 segundos de duración #Despues de la explicacion
+	mouse.play("walk") #Inicia la animacion de caminar para el rato
+	idle.start()
 
 #Puzzle 1.3
 func _on_button_3_pressed() -> void:
