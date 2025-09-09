@@ -124,6 +124,8 @@ func _on_button_2_pressed() -> void: #Boton de la segunda Ronda
 #Asignamos a respuesta lo que el jugador escribió en el cuadro de texto eliminando espacios del inicio o final.
 	var respuesta2 = line_edit_2.text.strip_edges()
 	var fraccion_correcta2 = "2/%d" % ratones2 #Asignamos el resultado de la operacion
+	var rattatas = ratones2/2
+	var fraccion2_simplificada = "1/%d" % rattatas
 	
 	if button_2.text == "Reintentar": #Cuando el boton dice Reintentar se recarga la escena
 		get_tree().reload_current_scene()
@@ -140,7 +142,7 @@ func _on_button_2_pressed() -> void: #Boton de la segunda Ronda
 		idle.start() #Iniciamos el temporizador idle
 		return
 	
-	if respuesta2 == fraccion_correcta2: #Cuando la respuesta que da el usuario es igual a la correcta
+	if respuesta2 == fraccion_correcta2 or respuesta2 == fraccion2_simplificada: #Cuando la respuesta que da el usuario es igual a la correcta
 		label_2.text = "¡Correcto! Cada ratón recibe %s 🐭🧀" % respuesta2 #Cambia el label
 		#Cambia la posicion del queso
 		queso.position.x = 586 
