@@ -155,16 +155,16 @@ zoom = Vector2(1.15, 1.15)
 [node name="Instrucciones" type="Node" parent="."]
 
 [node name="Label" type="Label" parent="Instrucciones"]
-offset_left = -2418.0
-offset_top = -264.0
-offset_right = -1553.0
-offset_bottom = 80.0
+offset_left = -2444.0
+offset_top = -250.0
+offset_right = -1508.0
+offset_bottom = 143.0
 theme_override_fonts/font = ExtResource("3_v5jgh")
 theme_override_font_sizes/font_size = 18
 text = "RECORDEMOS
 
-Los numeros primos son todos aquellos numeros naturals 
-que solo tienen dos divisores exactos: el 1 y el número mismo
+Los numeros primos son todos aquellos numeros que son divisibles 
+entre ellos mismos y el 1 y nos dan un resultado exacto
 
 Ejm.
 

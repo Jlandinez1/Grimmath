@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://dkplnkl5iljq8"]
+[gd_scene load_steps=10 format=3 uid="uid://dkplnkl5iljq8"]
 
 [ext_resource type="Texture2D" uid="uid://bgpxv6uhvh2ha" path="res://Assets/Sprites/NPC/No1.png" id="1_1trsa"]
 [ext_resource type="Script" uid="uid://bopn5dh3i2t7e" path="res://Assets/Scripts/PlayNPC.gd" id="1_8jy8e"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://b4p0pln8u3oq2" path="res://Assets/Sprites/OP_Basicas/ICON_OperacionesBasicas.png" id="5_sdjbr"]
 [ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="6_a8eiv"]
 [ext_resource type="Texture2D" uid="uid://iqxs2fjos27h" path="res://Assets/Sprites/Fracciones/Icon-Fractions.png" id="7_gghe1"]
+[ext_resource type="Texture2D" uid="uid://ci4fjm2qt3dou" path="res://Assets/Sprites/Poten_Radi/ICON_RAD.png" id="7_j411u"]
 
 [node name="Play" type="Area2D"]
 collision_mask = 2
@@ -82,6 +83,7 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("6_a8eiv")
 theme_override_font_sizes/font_size = 32
 text = "Potenciacion y Radicacion"
+icon = ExtResource("7_j411u")
 
 [node name="MCM y MCD" type="Button" parent="CanvasLayer/Control/VBoxContainer2"]
 layout_mode = 2
@@ -101,5 +103,6 @@ icon = ExtResource("7_gghe1")
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer2/Operaciones Basicas" to="." method="_on_operaciones_basicas_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer2/Numeros Primos" to="." method="_on_numeros_primos_pressed"]
+[connection signal="pressed" from="CanvasLayer/Control/VBoxContainer2/Potenciacion" to="." method="_on_potenciacion_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer2/MCM y MCD" to="." method="_on_mcm_y_mcd_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer2/Fracciones" to="." method="_on_fracciones_pressed"]
