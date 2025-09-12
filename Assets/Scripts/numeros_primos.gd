@@ -1,12 +1,17 @@
 extends Node2D
 
 #Vamos a crear constantes para filas y columnas ya que estas no varian
-const FILAS = 13 #Horizontales
-const COLUMNAS = 15 #Verticales
+const FILASDIF = 13 #Horizontales
+const COLUMNASDIF = 15 #Verticales
+const FILASMED = 8 #Horizontales
+const COLUMNASMED = 9 #Verticales
+const FILASFAC = 5 #Horizontales
+const COLUMNASFAC = 5 #Verticales
+var dificultad
 @onready var life: CanvasLayer = $"HUD Minijuegos"
 
 #Creamos la matriz fija, que tenga la misma cantidad de filas y columnas para que cuando se imprima no se desfigure
-const MATRIZ = [
+const MATRIZDIF = [
 	[4, 36, 24, 99, 26, 10, 42, 93, 64, 76, 33, 25, 38, 88, 26],
 	[6, 39, 9, 6, 56, 52, 89, 42, 83, 82, 34, 58, 57, 69, 28],
 	[12, 62, 20, 41, 94, 84, 61, 8, 3, 33, 22, 53, 26, 78, 30],
@@ -22,6 +27,25 @@ const MATRIZ = [
 	[27, 48, 85, 36, 25, 81, 72, 45, 9, 21, 51, 74, 14, 95, 44]
 ]
 
+const MATRIZMED = [
+	[4, 36, 24, 99, 26, 10, 42, 93, 28],
+	[24, 6, 2, 7, 56, 47, 89, 52, 42],
+	[12, 41, 20, 62, 61, 84, 94, 23, 92],
+	[46, 3, 68, 12, 70, 88, 66, 67, 10],
+	[8, 86, 7, 25, 99, 40, 23, 15, 55],
+	[16, 21, 64, 37, 46, 79, 18, 24, 1],
+	[98, 58, 24, 78, 59, 33, 34, 62, 26],
+	[20, 12, 46, 45, 54, 98, 74, 82, 95]
+]
+
+const MATRIZFAC = [
+	[4, 36, 24, 99, 26],
+	[6, 39, 9, 6, 56],
+	[12, 62, 20, 41, 94],
+	[14, 68, 3, 12, 70],
+	[8, 41, 7, 13, 99]
+]
+
 #Creamos las variables de los nodos con los que vamos a trabajar
 @onready var grid: GridContainer = $BAT/GridContainer
 @onready var check_button: Button = $BAT/Check
@@ -35,35 +59,62 @@ var botones = [] #Es un diccionario
 
 func _ready(): 
 #Cuando inicia el juego vamos a posicionar la camara en las instrucciones
+	GameManager.menu_scene = "res://Assets/Scenes/world.tscn"
 	camera.position.x = -1985
 	camera.position.y = -6
-	grid.columns = COLUMNAS #Definimos la cantidad de columnas del grid
-	crear_celdas() #Creamos los botones
 	
 func _on_entendido_pressed() -> void: #Despues de las instrucciones esta el boton de entendido
 #Movemos la camara al puzzle cuando le damos al boton de entendido
-	camera.position.x = 0
-	camera.position.y = 32
+	camera.position.x = -1172
+	camera.position.y = 1658
 
 #Funcion crear celda para los botones
 func crear_celdas():
-	for fila in MATRIZ: #Por cada fila en la matriz de numeros
-		for numero in fila: #Y por cada numero en la fila creamos
-			var boton = Button.new() #Un nuevo boton
-			boton.text = str(numero) #Le vamos a dar de texto al boton el numero que se le asigna en la matriz
-			boton.toggle_mode = true  #Hacemos un toggle para que el usuario pueda de/seleccionar un boton
-			grid.add_child(boton) #Agregamos el boton al grid
-			
-			#Cuando el boton esta presionado
-			boton.toggled.connect(func(pressed: bool):
-				if pressed:
-					boton.modulate = Color(0.4, 0.4, 0.4) #Le asignamos un color que sea visible
-				else:
-					boton.modulate = Color(1, 1, 1) #Es blanco al no estar presionado
-			)
-			
-			botones.append({"boton": boton, "numero": numero}) #Agregamos el boton al diccionario de botones
-
+	if dificultad == "3":
+		for fila in MATRIZDIF: #Por cada fila en la matriz de numeros
+			for numero in fila: #Y por cada numero en la fila creamos
+				var boton = Button.new() #Un nuevo boton
+				boton.text = str(numero) #Le vamos a dar de texto al boton el numero que se le asigna en la matriz
+				boton.toggle_mode = true  #Hacemos un toggle para que el usuario pueda de/seleccionar un boton
+				grid.add_child(boton) #Agregamos el boton al grid
+				#Cuando el boton esta presionado
+				boton.toggled.connect(func(pressed: bool):
+					if pressed:
+						boton.modulate = Color(0.4, 0.4, 0.4) #Le asignamos un color que sea visible
+					else:
+						boton.modulate = Color(1, 1, 1) #Es blanco al no estar presionado
+				)
+				botones.append({"boton": boton, "numero": numero}) #Agregamos el boton al diccionario de botones
+	elif dificultad =="2":
+		for fila in MATRIZMED: #Por cada fila en la matriz de numeros
+			for numero in fila: #Y por cada numero en la fila creamos
+				var boton = Button.new() #Un nuevo boton
+				boton.text = str(numero) #Le vamos a dar de texto al boton el numero que se le asigna en la matriz
+				boton.toggle_mode = true  #Hacemos un toggle para que el usuario pueda de/seleccionar un boton
+				grid.add_child(boton) #Agregamos el boton al grid
+				#Cuando el boton esta presionado
+				boton.toggled.connect(func(pressed: bool):
+					if pressed:
+						boton.modulate = Color(0.4, 0.4, 0.4) #Le asignamos un color que sea visible
+					else:
+						boton.modulate = Color(1, 1, 1) #Es blanco al no estar presionado
+				)
+				botones.append({"boton": boton, "numero": numero}) #Agregamos el boton al diccionario de botones
+	else:
+		for fila in MATRIZFAC: #Por cada fila en la matriz de numeros
+			for numero in fila: #Y por cada numero en la fila creamos
+				var boton = Button.new() #Un nuevo boton
+				boton.text = str(numero) #Le vamos a dar de texto al boton el numero que se le asigna en la matriz
+				boton.toggle_mode = true  #Hacemos un toggle para que el usuario pueda de/seleccionar un boton
+				grid.add_child(boton) #Agregamos el boton al grid
+				#Cuando el boton esta presionado
+				boton.toggled.connect(func(pressed: bool):
+					if pressed:
+						boton.modulate = Color(0.4, 0.4, 0.4) #Le asignamos un color que sea visible
+					else:
+						boton.modulate = Color(1, 1, 1) #Es blanco al no estar presionado
+				)
+				botones.append({"boton": boton, "numero": numero}) #Agregamos el boton al diccionario de botones
 func _on_check_pressed(): #Si se presiona el boton de check
 	var gano = true  #Asumimos que gana, hasta encontrar un error
 	life.take_damage()
@@ -128,3 +179,24 @@ func _on_mercy_timeout() -> void:
 		if boton.modulate == Color(1, 0, 0) or boton.modulate == Color(1, 1, 0):
 			boton.modulate = Color(1, 1, 1)  # Vuelve a blanco
 			boton.button_pressed = false     # Lo desmarcamos también
+
+func _on_easy_pressed() -> void:
+	dificultad = "1"
+	grid.columns = COLUMNASFAC #Definimos la cantidad de columnas del grid
+	crear_celdas() #Creamos los botones
+	camera.position.x = 0
+	camera.position.y = 32
+	
+func _on_mid_pressed() -> void:
+	dificultad = "2"
+	grid.columns = COLUMNASMED #Definimos la cantidad de columnas del grid
+	crear_celdas() #Creamos los botones
+	camera.position.x = 0
+	camera.position.y = 32
+
+func _on_hard_pressed() -> void:
+	dificultad = "3"
+	grid.columns = COLUMNASDIF #Definimos la cantidad de columnas del grid
+	crear_celdas() #Creamos los botones
+	camera.position.x = 0
+	camera.position.y = 32

@@ -22,6 +22,7 @@ func _on_entendido_pressed() -> void:
 	
 
 func _ready() -> void:
+	GameManager.menu_scene = "res://Assets/Scenes/world.tscn"
 	randomize()
 	camera.position.x = -1105
 	camera.zoom.x = 0.8

@@ -5,6 +5,8 @@ var ratones = randi_range(2, 8) #Se le asigna un numero aleatorio Entre 2 y 8 ra
 var ratones2 = (randi_range(2, 8) * 2) #Se le asigna un numero aleatorio Entre 4 y 16 ratones
 var ratones3 = (randi_range(2, 8) * 2) #Se le asigna un numero aleatorio Entre 4 y 16 ratones
 var ratas = int(ratones3)/2 #Hayamos la cantidad de ratones y la dividimos entre dos
+var rattatas = ratones2/2
+
 
 @onready var camera: Camera2D = $"Puzzle 1/Mouse/Camera2D"
 @onready var queso: Sprite2D = $"Puzzle 1/Queso"
@@ -26,10 +28,11 @@ var ratas = int(ratones3)/2 #Hayamos la cantidad de ratones y la dividimos entre
 @onready var label_3: Label = $"Puzzle 3/Label3"
 @onready var line_edit_3: LineEdit = $"Puzzle 3/LineEdit3"
 @onready var button_3: Button = $"Puzzle 3/Button3"
-
 #Puzzle
 func _ready():
 #Cuando inicia da las instrucciones entonces la camara aparece en otra posicion
+	GameManager.menu_scene = "res://Assets/Scenes/world.tscn" #Asignamos la escena a la que vuelve segun el menu de pausa
+	#Cambiamos la posicion de la camara para el inicio 
 	camera.position.x = -213.5
 	camera.position.y = -7.0
 	
@@ -61,7 +64,7 @@ func _on_iniciar_pressed() -> void:
 	#Nos da el label donde esta la operacion a hacer
 	#Cuando decimos %d le estamos asignando "ratones"
 	label_2.text = "Hay %d ratones y tengo un queso dividido en %d pedazos 
-	¿Qué fracción de queso le toca a cada uno si cada uno recibe 2 trozos?" % [ratones2, ratones2]
+	¿Qué fracción de queso le toca a cada uno si cada uno recibe 2 trozos?" % [rattatas, ratones2]
 	line_edit_2.text = ""  #Limpia la entrada
 	button_2.text = "Enviar Respuesta" #Hacemos que el boton diga Enviar Respuesta
 
@@ -124,7 +127,6 @@ func _on_button_2_pressed() -> void: #Boton de la segunda Ronda
 #Asignamos a respuesta lo que el jugador escribió en el cuadro de texto eliminando espacios del inicio o final.
 	var respuesta2 = line_edit_2.text.strip_edges()
 	var fraccion_correcta2 = "2/%d" % ratones2 #Asignamos el resultado de la operacion
-	var rattatas = ratones2/2
 	var fraccion2_simplificada = "1/%d" % rattatas
 	
 	if button_2.text == "Reintentar": #Cuando el boton dice Reintentar se recarga la escena
@@ -176,9 +178,11 @@ func _on_button_3_pressed() -> void:
 		var tween = get_tree().create_tween() #Inicializamos la animacion
 		#Lo mandamos a la explicacion de la simplificacion
 		tween.tween_property(mouse, "position:x", 3235, 2.0)  # 2 segundos de duración
+		tween.set_parallel() #El siguiente tween sucede a la vez
 		#Cambiamos la posicion de la camara
-		camera.position.x = 0
-		camera.position.y = 0
+		tween.tween_proerty(camera, "position:x", 0.5,  2.0)
+		tween.set_parallel()#El siguiente tween sucede a la vez
+		tween.tween_property(camera, "position:y", -13 ,  2.0)
 		#Iniciamos el temporizador de finish
 		finish.start()
 		return

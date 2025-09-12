@@ -13,6 +13,7 @@ var victoria := false
 func _ready():
 	camera.position.x = -1380
 	camera.position.y = 320
+	GameManager.menu_scene = "res://Assets/Scenes/world.tscn"
 
 func _on_entendido_pressed() -> void:
 	camera.position.x = 565

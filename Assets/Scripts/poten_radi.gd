@@ -15,6 +15,7 @@ var cantidad_bloques = 15
 var base_actual: int
 
 func _ready():
+	GameManager.menu_scene = "res://Assets/Scenes/world.tscn"
 	mouse.position.x = 0
 	mouse.position.y = -0.925
 	camera.position.x = -4346

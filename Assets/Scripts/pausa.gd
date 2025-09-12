@@ -34,7 +34,7 @@ func _on_restart_pressed() -> void: #Cuando se presiona el boton de reiniciar
 
 func _on_quit_pressed() -> void: #Cuando se presiona el boton de salir
 	get_tree().paused = false #Despausa la escena
-	get_tree().change_scene_to_file("res://Assets/Scenes/menu.tscn") #Me manda al menu principal
+	get_tree().change_scene_to_file(GameManager.menu_scene) #Me manda al menu principal
 
 func _on_volume_value_changed(value: float) -> void: #Aca manejamos la señal del volumen con ayuda de la funcion volume
 	volume(0, value)

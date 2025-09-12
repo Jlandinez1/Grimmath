@@ -241,12 +241,12 @@ position = Vector2(3235, 61)
 scale = Vector2(2, 2)
 
 [node name="Camera2D" type="Camera2D" parent="Puzzle 1/Mouse"]
-position = Vector2(53, -11)
+position = Vector2(0.5, -13)
 scale = Vector2(1.5, 1.5)
 zoom = Vector2(2, 2)
 limit_left = -1250
 limit_top = -150
-limit_right = 53
+limit_right = 10000
 limit_bottom = 87
 
 [node name="Puzzle 2" type="Node" parent="."]

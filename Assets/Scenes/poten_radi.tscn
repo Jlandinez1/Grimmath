@@ -258,7 +258,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE/Cheese"]
 position = Vector2(0, 45)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE"]
@@ -290,7 +289,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE2/StaticBody2D"]
 position = Vector2(-2.98023e-08, 147)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE2"]
@@ -319,7 +317,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE3/StaticBody2D"]
 position = Vector2(0, 249)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE3"]
@@ -351,7 +348,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE4/StaticBody2D"]
 position = Vector2(0, 351)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE4"]
@@ -381,7 +377,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE5/StaticBody2D"]
 position = Vector2(0, 453.2)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE5"]
@@ -412,7 +407,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE6/StaticBody2D"]
 position = Vector2(0, 555.2)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE6"]
@@ -443,7 +437,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE7/StaticBody2D"]
 position = Vector2(0, 657.2)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE7"]
@@ -467,7 +460,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="StaticBody2D" type="StaticBody2D" parent="torre/CHEESE8"]
 position = Vector2(0, 6.10352e-05)
-scale = Vector2(1, 1)
 
 [node name="Rock" type="Sprite2D" parent="torre/CHEESE8/StaticBody2D"]
 position = Vector2(0, 759.2)
@@ -476,7 +468,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE8/StaticBody2D"]
 position = Vector2(0, 759.2)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE8"]
@@ -508,7 +499,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE9/Cheese"]
 position = Vector2(0, 45)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE9"]
@@ -541,7 +531,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE10/StaticBody2D"]
 position = Vector2(-2.98023e-08, 147)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE10"]
@@ -571,7 +560,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE11/StaticBody2D"]
 position = Vector2(0, 249)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE11"]
@@ -604,7 +592,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE12/StaticBody2D"]
 position = Vector2(0, 351)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE12"]
@@ -635,7 +622,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE13/StaticBody2D"]
 position = Vector2(0, 453.2)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE13"]
@@ -667,7 +653,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE14/StaticBody2D"]
 position = Vector2(0, 555.2)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE14"]
@@ -699,7 +684,6 @@ texture = ExtResource("3_2i6p0")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="torre/CHEESE15/StaticBody2D"]
 position = Vector2(0, 657.2)
-scale = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_xu0n4")
 
 [node name="Label" type="Label" parent="torre/CHEESE15"]
