@@ -70,12 +70,19 @@ func _on_entendido_pressed() -> void: #Despues de las instrucciones esta el boto
 
 #Funcion crear celda para los botones
 func crear_celdas():
+	var font = FontFile.new()
+	font = load("res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf")
+	
 	if dificultad == "3":
 		for fila in MATRIZDIF: #Por cada fila en la matriz de numeros
 			for numero in fila: #Y por cada numero en la fila creamos
 				var boton = Button.new() #Un nuevo boton
 				boton.text = str(numero) #Le vamos a dar de texto al boton el numero que se le asigna en la matriz
 				boton.toggle_mode = true  #Hacemos un toggle para que el usuario pueda de/seleccionar un boton
+				
+				boton.add_theme_font_override("font", font)
+				boton.add_theme_font_size_override("font_size", 24) # tamaño en px
+				
 				grid.add_child(boton) #Agregamos el boton al grid
 				#Cuando el boton esta presionado
 				boton.toggled.connect(func(pressed: bool):
@@ -91,6 +98,10 @@ func crear_celdas():
 				var boton = Button.new() #Un nuevo boton
 				boton.text = str(numero) #Le vamos a dar de texto al boton el numero que se le asigna en la matriz
 				boton.toggle_mode = true  #Hacemos un toggle para que el usuario pueda de/seleccionar un boton
+				
+				boton.add_theme_font_override("font", font)
+				boton.add_theme_font_size_override("font_size", 24) # tamaño en px
+				
 				grid.add_child(boton) #Agregamos el boton al grid
 				#Cuando el boton esta presionado
 				boton.toggled.connect(func(pressed: bool):
@@ -106,6 +117,10 @@ func crear_celdas():
 				var boton = Button.new() #Un nuevo boton
 				boton.text = str(numero) #Le vamos a dar de texto al boton el numero que se le asigna en la matriz
 				boton.toggle_mode = true  #Hacemos un toggle para que el usuario pueda de/seleccionar un boton
+				
+				boton.add_theme_font_override("font", font)
+				boton.add_theme_font_size_override("font_size", 36) # tamaño en px
+				
 				grid.add_child(boton) #Agregamos el boton al grid
 				#Cuando el boton esta presionado
 				boton.toggled.connect(func(pressed: bool):
@@ -115,9 +130,9 @@ func crear_celdas():
 						boton.modulate = Color(1, 1, 1) #Es blanco al no estar presionado
 				)
 				botones.append({"boton": boton, "numero": numero}) #Agregamos el boton al diccionario de botones
+				
 func _on_check_pressed(): #Si se presiona el boton de check
 	var gano = true  #Asumimos que gana, hasta encontrar un error
-	life.take_damage()
 
 	for item in botones: #Recorremos la lista de botones a ver cuales estan seleccionados
 		var boton = item["boton"]
@@ -141,11 +156,15 @@ func _on_check_pressed(): #Si se presiona el boton de check
 		else:
 			boton.modulate = Color(1, 1, 1)  #Si no es primo y no se marca, el boton se mantiene normal
 
-	if life.health == 0 && gano == false:
+	if gano == false:
+		life.take_damage()
+
+
+	if life.health <= 0 && gano == false:
 		camera.position.x = 2620
 		camera.position.y = 120
 		finish.start()
-	elif life.health >= 0 && gano == true:
+	elif life.health > 0 && gano == true:
 		var tween = get_tree().create_tween() #Inicilizamos una animacion para mostrar el puntaje
 		tween.tween_property(camera, "position:x", 1146, 2.0) #Posicion del puntaje
 		GameManager.add_score() #Añadimos 500 puntos
