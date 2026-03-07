@@ -36,7 +36,13 @@ func add_coin(id_moneda: String):
 func add_score():
 	score += 500
 	score_actualizado.emit(score)
+	# Si el puntaje es múltiplo de 5000, dar una moneda extra
+	if score % 5000 == 0:
+		var id_moneda = "bonus_" + str(score)  # ID único basado en el puntaje
+		add_coin(id_moneda)
 	_guardar_progreso()
+
+var niveles_desbloqueados: Dictionary = {} # <-- Nuevo diccionario para guardar qué niveles están desbloqueados
 
 # --------------------------
 # Guardado / Carga
@@ -46,6 +52,7 @@ func _guardar_progreso():
 	cfg.set_value("progreso", "coins", coins)
 	cfg.set_value("progreso", "score", score)
 	cfg.set_value("monedas", "recogidas", monedas_recogidas)
+	cfg.set_value("niveles", "desbloqueados", niveles_desbloqueados) # Guardamos niveles desbloqueados
 	cfg.save("user://savegame.cfg")
 
 func _cargar_progreso():
@@ -53,6 +60,44 @@ func _cargar_progreso():
 		coins = cfg.get_value("progreso", "coins", 0)
 		score = cfg.get_value("progreso", "score", 0)
 		monedas_recogidas = cfg.get_value("monedas", "recogidas", {})
+		niveles_desbloqueados = cfg.get_value("niveles", "desbloqueados", {})
+		
+func nuevo_juego():
+	# Resetear variables en memoria
+	score = 0
+	coins = 0
+	monedas_recogidas.clear()
+	niveles_desbloqueados.clear()
+
+	# Eliminar archivo de guardado si existe
+	if FileAccess.file_exists("user://savegame.cfg"):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path("user://savegame.cfg"))
+
+	# Guardar el progreso limpio
+	_guardar_progreso()
+
+	# Emitir señales para que el HUD se actualice
+	coins_actualizada.emit(coins)
+	score_actualizado.emit(score)
+
+
+# --------------------------
+# Niveles
+# --------------------------
+
+func desbloquear_nivel(nombre: String, costo: int) -> bool:
+	if niveles_desbloqueados.get(nombre, false):
+		return true # Ya estaba desbloqueado
+	if coins >= costo:
+		coins -= costo
+		niveles_desbloqueados[nombre] = true
+		coins_actualizada.emit(coins)
+		_guardar_progreso()
+		return true
+	return false
+
+func nivel_esta_desbloqueado(nombre: String) -> bool:
+	return niveles_desbloqueados.get(nombre, false)
 
 # --------------------------
 # Instalación Ollama

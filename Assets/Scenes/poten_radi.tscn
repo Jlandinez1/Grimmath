@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://3waj6dwga20j"]
+[gd_scene load_steps=14 format=3 uid="uid://3waj6dwga20j"]
 
 [ext_resource type="Script" uid="uid://d4aws7hqw083a" path="res://Assets/Scripts/poten_radi.gd" id="1_dvsv8"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="2_iox82"]
@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://drgq046basmnj" path="res://Assets/Scripts/mouse.gd" id="4_xu0n4"]
 [ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="5_2i6p0"]
 [ext_resource type="PackedScene" uid="uid://cxrkrjfba8sfh" path="res://Assets/Scenes/pausa.tscn" id="8_vydpv"]
+[ext_resource type="AudioStream" uid="uid://brfpcdddn7d2d" path="res://Assets/Music/Fracciones.mp3" id="9_x0lsp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2i6p0"]
 texture = ExtResource("2_iox82")
@@ -731,6 +732,15 @@ wait_time = 5.0
 
 [node name="PauseMenu" parent="." instance=ExtResource("8_vydpv")]
 
+[node name="Minijuego" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("9_x0lsp")
+autoplay = true
+max_distance = 4096.0
+attenuation = 0.0106722
+panning_strength = 1.82
+bus = &"Music"
+
 [connection signal="pressed" from="InstruccionesRAD/Ack" to="." method="_on_ack_pressed"]
+[connection signal="text_changed" from="Mouse/Camera2D/Input_Respuesta" to="." method="_on_input_respuesta_text_changed"]
 [connection signal="timeout" from="Ending/Score" to="." method="_on_score_timeout"]
 [connection signal="timeout" from="Ending/Finish" to="." method="_on_finish_timeout"]

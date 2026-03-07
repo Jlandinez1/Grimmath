@@ -50,11 +50,11 @@ func _on_iniciar_pressed() -> void:
 	button_1.text = "Enviar Respuesta" #Hacemos que el boton diga Enviar Respuesta
 	mouse.play("idle") #Le damos al raton la animacion de reposo
 #Posicion de la camara
-	camera.position.x = 126.0 
-	camera.position.y = -6.5
+	camera.position.x = -2496.5
+	camera.position.y = -41.5
 #Posicion del raton
-	mouse.position.x = -259
-	mouse.position.y = 3
+	mouse.position.x = 3235
+	mouse.position.y = 61
 #Posicion del queso
 	queso.position.x = -21
 	queso.position.y = -2
@@ -180,7 +180,7 @@ func _on_button_3_pressed() -> void:
 		tween.tween_property(mouse, "position:x", 3235, 2.0)  # 2 segundos de duración
 		tween.set_parallel() #El siguiente tween sucede a la vez
 		#Cambiamos la posicion de la camara
-		tween.tween_proerty(camera, "position:x", 0.5,  2.0)
+		tween.tween_property(camera, "position:x", 0.5,  2.0)
 		tween.set_parallel()#El siguiente tween sucede a la vez
 		tween.tween_property(camera, "position:y", -13 ,  2.0)
 		#Iniciamos el temporizador de finish
@@ -199,3 +199,11 @@ func _on_button_3_pressed() -> void:
 		label_3.text = "Ups... la respuesta correcta es " + fraccion_correcta3
 		mouse.play("die") #Cambiamos la animacion del raton a morir
 		button_3.text = "Reintentar" #El texto del boton cambia a Reintentar
+
+
+func _on_ack_pressed() -> void:
+	camera.position.x = 126.0 
+	camera.position.y = -6.5
+	
+	mouse.position.x = -259
+	mouse.position.y = 3

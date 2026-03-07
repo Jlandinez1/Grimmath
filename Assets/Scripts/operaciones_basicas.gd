@@ -5,6 +5,7 @@ extends Node2D
 @onready var grid: GridContainer = $Node/GridContainer
 @onready var camera: Camera2D = $Camera2D
 @onready var him: Timer = $FINISH/HIM
+var dificultad
 
 var fichas_totales: int = 120
 var fichas_resueltas: int = 0
@@ -16,9 +17,11 @@ func _ready():
 	GameManager.menu_scene = "res://Assets/Scenes/world.tscn"
 
 func _on_entendido_pressed() -> void:
-	camera.position.x = 565
-	camera.position.y = 320
+	camera.position.x = 2526
+	camera.position.y =220
 	
+	
+func crear_celdas() -> void:
 	# Configurar el grid
 	grid.columns = columnas
 
@@ -72,3 +75,31 @@ func _on_ficha_resuelta():
 
 func _on_him_timeout():
 	get_tree().change_scene_to_file("res://Assets/Scenes/world.tscn")
+
+
+func _on_izzy_pressed() -> void:
+	dificultad = 1
+	columnas = 5
+	filas = 5
+	fichas_totales = 25
+	crear_celdas()
+	camera.position.x = 565
+	camera.position.y = 320
+
+func _on_mid_pressed() -> void:
+	dificultad = 2
+	columnas = 8
+	filas = 8
+	fichas_totales = 64
+	crear_celdas()
+	camera.position.x = 565
+	camera.position.y = 320
+
+func _on_hard_pressed() -> void:
+	dificultad = 3
+	columnas = 10
+	filas = 12
+	fichas_totales = 120
+	crear_celdas()
+	camera.position.x = 565
+	camera.position.y = 320

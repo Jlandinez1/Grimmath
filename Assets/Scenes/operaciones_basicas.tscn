@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cin7cfaqsc17h"]
+[gd_scene load_steps=11 format=3 uid="uid://cin7cfaqsc17h"]
 
 [ext_resource type="Script" uid="uid://cccui2tx4562h" path="res://Assets/Scripts/operaciones_basicas.gd" id="1_0v661"]
 [ext_resource type="PackedScene" uid="uid://cxrkrjfba8sfh" path="res://Assets/Scenes/pausa.tscn" id="1_y4joe"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://mgejo3brdt16" path="res://Assets/Sprites/TileMap/Baldor.png" id="3_n1skc"]
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_ow65k"]
 [ext_resource type="PackedScene" uid="uid://yk8jith1j7jm" path="res://Assets/Scenes/panel_pregunta.tscn" id="6_ow65k"]
+[ext_resource type="AudioStream" uid="uid://brfpcdddn7d2d" path="res://Assets/Music/Fracciones.mp3" id="8_a4ext"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n1skc"]
 texture = ExtResource("2_uv80q")
@@ -145,7 +146,7 @@ sources/0 = SubResource("TileSetAtlasSource_n1skc")
 script = ExtResource("1_0v661")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-position = Vector2(2526, -456)
+position = Vector2(2526, 220)
 
 [node name="TileMap" type="TileMap" parent="."]
 tile_set = SubResource("TileSet_0xdi4")
@@ -184,6 +185,47 @@ theme_override_fonts/font = ExtResource("3_0xdi4")
 theme_override_font_sizes/font_size = 24
 text = "ENTENDIDO"
 
+[node name="Dificultad" type="Node" parent="."]
+
+[node name="Label" type="Label" parent="Dificultad"]
+offset_left = 2218.0
+offset_top = 27.0
+offset_right = 2803.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_0xdi4")
+theme_override_font_sizes/font_size = 36
+text = "Eliga la dificultad"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="IZZY" type="Button" parent="Dificultad"]
+offset_left = 2349.0
+offset_top = 101.0
+offset_right = 2663.0
+offset_bottom = 204.0
+theme_override_fonts/font = ExtResource("3_0xdi4")
+theme_override_font_sizes/font_size = 36
+text = "FACIL 😊"
+
+[node name="MID" type="Button" parent="Dificultad"]
+offset_left = 2349.0
+offset_top = 213.0
+offset_right = 2663.0
+offset_bottom = 316.0
+theme_override_fonts/font = ExtResource("3_0xdi4")
+theme_override_font_sizes/font_size = 36
+text = "MEDIO 🥲"
+
+[node name="HARD" type="Button" parent="Dificultad"]
+offset_left = 2349.0
+offset_top = 326.0
+offset_right = 2663.0
+offset_bottom = 429.0
+theme_override_fonts/font = ExtResource("3_0xdi4")
+theme_override_font_sizes/font_size = 36
+text = "EXTREMO😭"
+
 [node name="Node" type="Node" parent="."]
 
 [node name="Label" type="Label" parent="Node"]
@@ -191,6 +233,7 @@ offset_left = 397.0
 offset_top = 23.0
 offset_right = 754.0
 offset_bottom = 47.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("3_0xdi4")
 theme_override_font_sizes/font_size = 24
 text = "REVELA LA IMAGEN"
@@ -236,7 +279,17 @@ horizontal_alignment = 1
 wait_time = 2.0
 
 [node name="PauseMenu" parent="." instance=ExtResource("1_y4joe")]
-visible = false
+
+[node name="Minijuego" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("8_a4ext")
+autoplay = true
+max_distance = 4096.0
+attenuation = 0.0106722
+panning_strength = 1.82
+bus = &"Music"
 
 [connection signal="pressed" from="Instrucciones/Entendido" to="." method="_on_entendido_pressed"]
+[connection signal="pressed" from="Dificultad/IZZY" to="." method="_on_izzy_pressed"]
+[connection signal="pressed" from="Dificultad/MID" to="." method="_on_mid_pressed"]
+[connection signal="pressed" from="Dificultad/HARD" to="." method="_on_hard_pressed"]
 [connection signal="timeout" from="FINISH/HIM" to="." method="_on_him_timeout"]

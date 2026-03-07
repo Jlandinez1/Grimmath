@@ -1,0 +1,46 @@
+[gd_scene load_steps=2 format=3 uid="uid://b0g2yhl8qh6nx"]
+
+[ext_resource type="Script" uid="uid://b72v1nytjibyh" path="res://Assets/Scripts/store.gd" id="1_c1n56"]
+
+[node name="Store" type="Node2D"]
+script = ExtResource("1_c1n56")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_right = 1159.0
+offset_bottom = 662.0
+color = Color(0.1568, 0.56, 0.40544, 0.580392)
+
+[node name="Items" type="Node" parent="."]
+
+[node name="Button" type="Button" parent="Items"]
+offset_left = 257.0
+offset_top = 359.0
+offset_right = 325.0
+offset_bottom = 390.0
+text = "aAAaaA"
+
+[node name="Button2" type="Button" parent="Items"]
+offset_left = 254.0
+offset_top = 526.0
+offset_right = 322.0
+offset_bottom = 557.0
+text = "aAAaaA"
+
+[node name="Button3" type="Button" parent="Items"]
+offset_left = 881.0
+offset_top = 363.0
+offset_right = 949.0
+offset_bottom = 394.0
+text = "aAAaaA"
+
+[node name="Button4" type="Button" parent="Items"]
+offset_left = 887.0
+offset_top = 533.0
+offset_right = 955.0
+offset_bottom = 564.0
+text = "aAAaaA"
+
+[connection signal="pressed" from="Items/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Items/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Items/Button3" to="." method="_on_button_3_pressed"]
+[connection signal="pressed" from="Items/Button4" to="." method="_on_button_4_pressed"]

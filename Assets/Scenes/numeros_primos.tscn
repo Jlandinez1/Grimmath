@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bdwutxx5d8el"]
+[gd_scene load_steps=10 format=3 uid="uid://bdwutxx5d8el"]
 
 [ext_resource type="Script" uid="uid://b1vnh87p1x3jc" path="res://Assets/Scripts/numeros_primos.gd" id="1_asivy"]
 [ext_resource type="Texture2D" uid="uid://dq0y1urrevv86" path="res://Assets/Sprites/brackeys_platformer_assets/sprites/world_tileset.png" id="1_v5jgh"]
@@ -6,6 +6,7 @@
 [ext_resource type="FontFile" uid="uid://677eywjuec8x" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8.ttf" id="3_v5jgh"]
 [ext_resource type="PackedScene" uid="uid://cxrkrjfba8sfh" path="res://Assets/Scenes/pausa.tscn" id="5_lxpf0"]
 [ext_resource type="PackedScene" uid="uid://dye6jgrga83vj" path="res://Assets/Scenes/hud_minijuegos.tscn" id="6_asivy"]
+[ext_resource type="AudioStream" uid="uid://brfpcdddn7d2d" path="res://Assets/Music/Fracciones.mp3" id="7_kxy13"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_asivy"]
 texture = ExtResource("1_v5jgh")
@@ -202,6 +203,7 @@ theme_override_font_sizes/font_size = 36
 text = "SELECCIONE LA DIFICULTAD"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Easy" type="Button" parent="Dificulty"]
 offset_left = -1361.0
@@ -211,6 +213,7 @@ offset_bottom = 1607.0
 theme_override_fonts/font = ExtResource("3_kxy13")
 theme_override_font_sizes/font_size = 36
 text = "FACIL 😊"
+metadata/_edit_use_anchors_ = true
 
 [node name="MID" type="Button" parent="Dificulty"]
 offset_left = -1358.0
@@ -220,6 +223,7 @@ offset_bottom = 1771.0
 theme_override_fonts/font = ExtResource("3_kxy13")
 theme_override_font_sizes/font_size = 36
 text = "MEDIO 🥲"
+metadata/_edit_use_anchors_ = true
 
 [node name="HARD" type="Button" parent="Dificulty"]
 offset_left = -1357.0
@@ -229,6 +233,7 @@ offset_bottom = 1925.0
 theme_override_fonts/font = ExtResource("3_kxy13")
 theme_override_font_sizes/font_size = 36
 text = "EXTREMO 😭"
+metadata/_edit_use_anchors_ = true
 
 [node name="BAT" type="Node" parent="."]
 
@@ -355,6 +360,14 @@ text = "NO GANAS PUNTAJE"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="Minijuego" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("7_kxy13")
+autoplay = true
+max_distance = 4096.0
+attenuation = 0.0106722
+panning_strength = 1.82
+bus = &"Music"
 
 [connection signal="pressed" from="Instrucciones/Entendido" to="." method="_on_entendido_pressed"]
 [connection signal="pressed" from="Dificulty/Easy" to="." method="_on_easy_pressed"]

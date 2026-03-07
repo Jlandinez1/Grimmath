@@ -45,6 +45,8 @@ offset_top = 122.0
 offset_right = 390.0
 offset_bottom = 166.0
 theme_override_fonts/font = ExtResource("2_pxndg")
+virtual_keyboard_type = 2
+clear_button_enabled = true
 
 [node name="Button" type="Button" parent="a/Panel"]
 layout_mode = 0
@@ -64,4 +66,5 @@ offset_bottom = 252.0
 theme_override_fonts/font = ExtResource("3_6igea")
 text = "CERRAR"
 
+[connection signal="text_changed" from="a/Panel/LineEdit" to="." method="_on_line_edit_text_changed"]
 [connection signal="pressed" from="a/Panel/Button2" to="." method="_on_button_2_pressed"]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://5ptj2a822bvd"]
+[gd_scene load_steps=16 format=3 uid="uid://5ptj2a822bvd"]
 
 [ext_resource type="Script" uid="uid://bqbk1vw3tdxqm" path="res://Assets/Scripts/mcm_mcd.gd" id="1_bs5f4"]
 [ext_resource type="PackedScene" uid="uid://cxrkrjfba8sfh" path="res://Assets/Scenes/pausa.tscn" id="2_0kk4i"]
@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://bmydok0dwkvgm" path="res://Assets/Scenes/incorrect_key.tscn" id="7_wh5hr"]
 [ext_resource type="Script" uid="uid://4plnho6sbh5s" path="res://Assets/Scripts/lock_mcd.gd" id="9_7eq3b"]
 [ext_resource type="Script" uid="uid://dqidqxecohd86" path="res://Assets/Scripts/key_MCD.gd" id="10_paage"]
+[ext_resource type="AudioStream" uid="uid://brfpcdddn7d2d" path="res://Assets/Music/Fracciones.mp3" id="12_ea73s"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7eq3b"]
 texture = ExtResource("2_fr76f")
@@ -377,6 +378,14 @@ horizontal_alignment = 1
 wait_time = 4.0
 
 [node name="Score" type="Timer" parent="Ending"]
+
+[node name="Minijuego" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("12_ea73s")
+autoplay = true
+max_distance = 4096.0
+attenuation = 0.0106722
+panning_strength = 1.82
+bus = &"Music"
 
 [connection signal="timeout" from="NextLevel" to="." method="_on_next_level_timeout"]
 [connection signal="pressed" from="InstruccionesMCM/Entendido" to="." method="_on_entendido_pressed"]

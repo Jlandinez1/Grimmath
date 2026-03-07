@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://dkplnkl5iljq8"]
+[gd_scene load_steps=12 format=3 uid="uid://dkplnkl5iljq8"]
 
 [ext_resource type="Texture2D" uid="uid://bgpxv6uhvh2ha" path="res://Assets/Sprites/NPC/No1.png" id="1_1trsa"]
 [ext_resource type="Script" uid="uid://bopn5dh3i2t7e" path="res://Assets/Scripts/PlayNPC.gd" id="1_8jy8e"]
@@ -7,8 +7,13 @@
 [ext_resource type="Texture2D" uid="uid://crdpme7h6j7w0" path="res://Assets/Sprites/MCM y MCD/Icon MCM_MCD.png" id="5_nocoe"]
 [ext_resource type="Texture2D" uid="uid://b4p0pln8u3oq2" path="res://Assets/Sprites/OP_Basicas/ICON_OperacionesBasicas.png" id="5_sdjbr"]
 [ext_resource type="FontFile" uid="uid://sds5o866mw8o" path="res://Assets/Sprites/brackeys_platformer_assets/fonts/PixelOperator8-Bold.ttf" id="6_a8eiv"]
+[ext_resource type="Texture2D" uid="uid://bvl21c5nucjlu" path="res://Assets/Sprites/Moneda/Moneda 2.png" id="6_scfv0"]
 [ext_resource type="Texture2D" uid="uid://iqxs2fjos27h" path="res://Assets/Sprites/Fracciones/Icon-Fractions.png" id="7_gghe1"]
 [ext_resource type="Texture2D" uid="uid://ci4fjm2qt3dou" path="res://Assets/Sprites/Poten_Radi/ICON_RAD.png" id="7_j411u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a8eiv"]
+atlas = ExtResource("6_scfv0")
+region = Rect2(0, 0, 33, 32)
 
 [node name="Play" type="Area2D"]
 collision_mask = 2
@@ -71,6 +76,26 @@ text = "Operaciones Basicas
 "
 icon = ExtResource("5_sdjbr")
 
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer2/Operaciones Basicas"]
+layout_mode = 2
+offset_left = 741.0
+offset_top = 22.5
+offset_right = 832.0
+offset_bottom = 101.5
+theme_override_fonts/font = ExtResource("6_a8eiv")
+theme_override_font_sizes/font_size = 20
+text = "X 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer2/Operaciones Basicas/Label"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 18.0
+offset_right = 100.0
+offset_bottom = 58.0
+texture = SubResource("AtlasTexture_a8eiv")
+
 [node name="Numeros Primos" type="Button" parent="CanvasLayer/Control/VBoxContainer2"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_a8eiv")
@@ -78,12 +103,52 @@ theme_override_font_sizes/font_size = 32
 text = "Numeros Primos"
 icon = ExtResource("5_8jy8e")
 
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer2/Numeros Primos"]
+layout_mode = 0
+offset_left = 741.0
+offset_top = 27.5
+offset_right = 832.0
+offset_bottom = 106.5
+theme_override_fonts/font = ExtResource("6_a8eiv")
+theme_override_font_sizes/font_size = 20
+text = "X 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer2/Numeros Primos/Label"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 18.0
+offset_right = 100.0
+offset_bottom = 58.0
+texture = SubResource("AtlasTexture_a8eiv")
+
 [node name="Potenciacion" type="Button" parent="CanvasLayer/Control/VBoxContainer2"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_a8eiv")
 theme_override_font_sizes/font_size = 32
-text = "Potenciacion y Radicacion"
+text = "Radicaciones"
 icon = ExtResource("7_j411u")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer2/Potenciacion"]
+layout_mode = 0
+offset_left = 741.0
+offset_top = 34.5
+offset_right = 832.0
+offset_bottom = 113.5
+theme_override_fonts/font = ExtResource("6_a8eiv")
+theme_override_font_sizes/font_size = 20
+text = "X 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer2/Potenciacion/Label"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 18.0
+offset_right = 100.0
+offset_bottom = 58.0
+texture = SubResource("AtlasTexture_a8eiv")
 
 [node name="MCM y MCD" type="Button" parent="CanvasLayer/Control/VBoxContainer2"]
 layout_mode = 2
@@ -92,12 +157,54 @@ theme_override_font_sizes/font_size = 32
 text = "MCM y MCD"
 icon = ExtResource("5_nocoe")
 
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer2/MCM y MCD"]
+layout_mode = 0
+offset_left = 741.0
+offset_top = 22.5
+offset_right = 832.0
+offset_bottom = 101.5
+theme_override_fonts/font = ExtResource("6_a8eiv")
+theme_override_font_sizes/font_size = 20
+text = "X 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer2/MCM y MCD/Label"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 18.0
+offset_right = 100.0
+offset_bottom = 58.0
+texture = SubResource("AtlasTexture_a8eiv")
+
 [node name="Fracciones" type="Button" parent="CanvasLayer/Control/VBoxContainer2"]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("6_a8eiv")
 theme_override_font_sizes/font_size = 32
 text = "Fracciones"
 icon = ExtResource("7_gghe1")
+
+[node name="Label" type="Label" parent="CanvasLayer/Control/VBoxContainer2/Fracciones"]
+layout_mode = 0
+offset_left = 741.0
+offset_top = 30.5
+offset_right = 832.0
+offset_bottom = 109.5
+theme_override_fonts/font = ExtResource("6_a8eiv")
+theme_override_font_sizes/font_size = 20
+text = "X 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/Control/VBoxContainer2/Fracciones/Label"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 18.0
+offset_right = 100.0
+offset_bottom = 58.0
+texture = SubResource("AtlasTexture_a8eiv")
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="CanvasLayer"]
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="body_exited" from="." to="." method="_on_body_exited"]
@@ -106,3 +213,4 @@ icon = ExtResource("7_gghe1")
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer2/Potenciacion" to="." method="_on_potenciacion_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer2/MCM y MCD" to="." method="_on_mcm_y_mcd_pressed"]
 [connection signal="pressed" from="CanvasLayer/Control/VBoxContainer2/Fracciones" to="." method="_on_fracciones_pressed"]
+[connection signal="confirmed" from="CanvasLayer/ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]

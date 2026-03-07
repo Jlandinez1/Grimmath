@@ -2,6 +2,7 @@ extends Control
 
 var ficha_actual
 var respuesta_correcta
+var regex := RegEx.new()
 
 @onready var panel: Panel = $a/Panel
 @onready var label_pregunta = $a/Panel/Label
@@ -12,6 +13,7 @@ var respuesta_correcta
 func _ready():
 	panel.visible = false
 	boton_confirmar.pressed.connect(_on_confirmar_pressed)
+	regex.compile("[^0-9]")
 
 func mostrar_pregunta(ficha, operacion, respuesta):
 	panel.visible = true
@@ -30,6 +32,13 @@ func _on_confirmar_pressed():
 		label_pregunta.text = "❌ Intenta de nuevo. " + label_pregunta.text
 		panel.visible = false
 
-
 func _on_button_2_pressed() -> void:
 	panel.visible = false
+	
+func _on_line_edit_text_changed(new_text: String) -> void:
+	# Reemplaza todo lo que no sea número por vacío
+	var solo_numeros = regex.sub(new_text, "", true)
+
+	# Si hubo cambios, actualiza el texto del LineEdit
+	if solo_numeros != new_text:
+		input_respuesta.text = solo_numeros

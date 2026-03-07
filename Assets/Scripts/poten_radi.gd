@@ -12,6 +12,7 @@ var cantidad_bloques = 15
 @onready var finish: Timer = $Ending/Finish
 @onready var score: Timer = $Ending/Score
 
+var regex := RegEx.new()
 var base_actual: int
 
 func _ready():
@@ -26,6 +27,8 @@ func _ready():
 	input_respuesta.position.y = -806
 	boton_confirmar.position.x = 4471
 	boton_confirmar.position.y = -764
+	
+	regex.compile("[^0-9]")
 
 	randomize()  # Semilla aleatoria para que no se repitan siempre
 	# Configuramos los bloques con cuadrados aleatorios
@@ -92,3 +95,11 @@ func _on_score_timeout() -> void:
 	boton_confirmar.visible = false
 	GameManager.add_score()
 	GameManager.add_score()
+
+func _on_input_respuesta_text_changed(new_text: String) -> void:
+# Reemplaza todo lo que no sea número por vacío
+	var solo_numeros = regex.sub(new_text, "", true)
+
+	# Si hubo cambios, actualiza el texto del LineEdit
+	if solo_numeros != new_text:
+		input_respuesta.text = solo_numeros
